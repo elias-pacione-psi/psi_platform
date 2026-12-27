@@ -103,7 +103,7 @@ export function EjerciciosCliente({ contenido, titulo }: { contenido: string; ti
   return (
     <div className="space-y-6">
       <div className="bg-card rounded-2xl border border-border shadow-sm p-6 md:p-8">
-        <h2 className="text-xl font-heading font-bold text-tinta flex items-center gap-2 mb-1">
+        <h2 className="text-xl font-heading font-semibold text-tinta flex items-center gap-2 mb-1">
           <PencilLine className="w-5 h-5 text-marca" /> Ejercicios personales
         </h2>
         <p className="text-muted-foreground font-serif mb-6">
@@ -152,7 +152,7 @@ export function EjerciciosCliente({ contenido, titulo }: { contenido: string; ti
             <Button
               onClick={descargar}
               disabled={!algunaRespondida}
-              className="bg-marca hover:bg-marca/90 text-crema font-sans h-11 rounded-lg shadow-sm shadow-marca/20 disabled:opacity-50"
+              className="font-sans h-11 disabled:opacity-50"
             >
               <Download className="w-4 h-4 mr-2" /> Descargar mis respuestas
             </Button>

@@ -1,10 +1,10 @@
-import Link from 'next/link'
+import { EncabezadoSimple } from '@/components/EncabezadoSimple'
+import { PieSitio } from '@/components/PieSitio'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, BookOpen } from 'lucide-react'
+import { BookOpen } from 'lucide-react'
 import { createClient } from '@/utils/supabase/server'
 import { resolverUrlRecurso } from '@/utils/r2'
 import { mercadoPagoConfigurado } from '@/utils/mercadopago'
-import { BrandMark } from '@/components/BrandMark'
 import { ComprarEbookButton } from '@/components/ComprarEbookButton'
 
 const formatoARS = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 })
@@ -36,19 +36,8 @@ export default async function EbookDetallePage({ params }: Props) {
   const portadaUrl = await resolverUrlRecurso(ebook.portada_key)
 
   return (
-    <main className="min-h-screen bg-crema font-sans">
-      <header className="w-full bg-crema/90 backdrop-blur border-b border-tinta/10 px-6 py-4">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <BrandMark className="w-10 h-7 shrink-0 text-tinta" />
-            <span className="font-heading font-semibold text-lg tracking-tight text-tinta">Elias Pacione</span>
-          </Link>
-          <Link href="/ebooks" className="flex items-center gap-2 text-sm text-tinta/70 hover:text-tinta transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            Todos los ebooks
-          </Link>
-        </div>
-      </header>
+    <main className="flex min-h-screen flex-col bg-crema font-sans">
+      <EncabezadoSimple volver={{ href: '/ebooks', texto: 'Todos los ebooks' }} />
 
       <div className="max-w-4xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-[280px_1fr] gap-10">
@@ -63,7 +52,7 @@ export default async function EbookDetallePage({ params }: Props) {
 
           <div className="flex flex-col">
             <h1 className="text-3xl font-heading font-semibold text-tinta mb-3 leading-tight">{ebook.titulo}</h1>
-            <p className="text-2xl font-heading font-bold text-marca mb-6">
+            <p className="text-2xl font-heading font-semibold text-marca mb-6">
               {formatoARS.format(ebook.precio_centavos / 100)}
             </p>
             {ebook.descripcion && (
@@ -75,6 +64,7 @@ export default async function EbookDetallePage({ params }: Props) {
           </div>
         </div>
       </div>
+      <PieSitio className="mt-16" />
     </main>
   )
 }

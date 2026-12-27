@@ -83,7 +83,7 @@ export function DriveIframe({ url, formato = 'video' }: DriveIframeProps) {
             onClick={toggleFullscreen}
             // Fijo claro (no tokens de tema): flota sobre el documento de Drive, que
             // es blanco sin importar el tema de la app.
-            className="absolute top-4 left-4 z-20 bg-nieve/80 hover:bg-nieve text-noche shadow-md backdrop-blur-sm"
+            className="absolute top-4 left-4 z-20 bg-nieve/80 hover:bg-nieve text-noche backdrop-blur-sm"
           >
             <Minimize className="w-5 h-5" />
           </Button>

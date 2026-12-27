@@ -106,9 +106,9 @@ export function PacientesClient({ pacientes, recursos }: { pacientes: Paciente[]
         <CrearPacienteDialog />
       </div>
       <Tabs defaultValue="activos" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 mb-6 h-12 bg-card border border-border">
-          <TabsTrigger value="activos" className="font-sans font-bold text-tinta data-[state=active]:bg-crema">Activos</TabsTrigger>
-          <TabsTrigger value="suspendidos" className="font-sans font-bold text-tinta data-[state=active]:bg-crema relative">
+        <TabsList className="grid w-full grid-cols-3 mb-6 h-12">
+          <TabsTrigger value="activos" className="font-sans font-medium">Activos</TabsTrigger>
+          <TabsTrigger value="suspendidos" className="font-sans font-medium relative">
             Suspendidos
             {suspendidos.length > 0 && (
               <span className="absolute top-1 right-2 bg-orange-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">
@@ -116,7 +116,7 @@ export function PacientesClient({ pacientes, recursos }: { pacientes: Paciente[]
               </span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="historial" className="font-sans font-bold text-tinta data-[state=active]:bg-crema">
+          <TabsTrigger value="historial" className="font-sans font-medium">
             Historial
           </TabsTrigger>
         </TabsList>

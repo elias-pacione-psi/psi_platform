@@ -41,7 +41,7 @@ export default async function AdminPacientesPage() {
     console.error('Error cargando pacientes:', errorPacientes)
     return (
       <div className="p-8 text-center text-red-600 dark:text-red-400 font-sans">
-        <h2 className="text-2xl font-bold font-heading mb-4">Error cargando pacientes</h2>
+        <h2 className="text-2xl font-semibold font-heading mb-4">Error cargando pacientes</h2>
         <p>Revisá la consola del servidor para más detalles.</p>
       </div>
     )
@@ -77,7 +77,7 @@ export default async function AdminPacientesPage() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       <div>
-        <h1 className="text-4xl font-heading font-bold text-tinta">Pacientes</h1>
+        <h1 className="text-4xl font-heading font-semibold text-tinta">Pacientes</h1>
         <p className="text-muted-foreground mt-2 font-sans">
           Creá pacientes, gestioná sus datos de contacto y entregales material de la
           Biblioteca. Las sesiones se agendan desde <b>Agenda</b> y se avisan por email.

@@ -1,11 +1,12 @@
+import { EncabezadoSimple } from '@/components/EncabezadoSimple'
+import { PieSitio } from '@/components/PieSitio'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, CheckCircle2, Clock, CreditCard, Lock, TriangleAlert } from 'lucide-react'
+import { CheckCircle2, Clock, CreditCard, Lock, TriangleAlert } from 'lucide-react'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { createClient } from '@/utils/supabase/server'
 import { obtenerPagoMP } from '@/utils/mercadopago'
 import { aplicarPagoAOrden } from '@/utils/supabase/ordenes'
-import { BrandMark } from '@/components/BrandMark'
 import { RecomendacionCursos } from '@/components/RecomendacionCursos'
 import { DescargarBoton } from './DescargarBoton'
 
@@ -110,7 +111,7 @@ export default async function PedidoPage({ params, searchParams }: Props) {
       : null
 
   return (
-    <main className="min-h-screen bg-crema font-sans">
+    <main className="flex min-h-screen flex-col bg-crema font-sans">
       {/* Mientras el pago sigue 'pendiente' la página se refresca sola hasta que cambie
           de estado — sin JS de por medio, para que funcione incluso si algo falla del
           lado del cliente. Cada 5s en el flujo automático, donde el webhook puede tardar
@@ -119,18 +120,7 @@ export default async function PedidoPage({ params, searchParams }: Props) {
           por minuto durante media hora no acerca la respuesta. */}
       {orden.estado === 'pendiente' && <meta httpEquiv="refresh" content={esManual ? '30' : '5'} />}
 
-      <header className="w-full bg-crema/90 backdrop-blur border-b border-tinta/10 px-6 py-4">
-        <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <BrandMark className="w-10 h-7 shrink-0 text-tinta" />
-            <span className="font-heading font-semibold text-lg tracking-tight text-tinta">Elias Pacione</span>
-          </Link>
-          <Link href="/ebooks" className="flex items-center gap-2 text-sm text-tinta/70 hover:text-tinta transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            Todos los ebooks
-          </Link>
-        </div>
-      </header>
+      <EncabezadoSimple volver={{ href: '/ebooks', texto: 'Todos los ebooks' }} />
 
       <div className="max-w-md mx-auto px-6 py-16">
         <div className="bg-card border border-border rounded-2xl p-8 text-center shadow-sm">
@@ -151,7 +141,7 @@ export default async function PedidoPage({ params, searchParams }: Props) {
                   </div>
                   <Link
                     href="/login"
-                    className="inline-block w-full bg-marca hover:bg-marca/90 text-crema font-bold px-8 py-3 rounded-xl transition-colors text-center"
+                    className="inline-block w-full bg-marca hover:bg-marca-hondo text-crema font-medium px-8 py-3 rounded-full transition-colors text-center"
                   >
                     Iniciar sesión
                   </Link>
@@ -180,7 +170,7 @@ export default async function PedidoPage({ params, searchParams }: Props) {
                       /crear-cuenta lo resuelve server-side desde esta misma orden. */}
                   <Link
                     href={`/crear-cuenta?orden=${orden.id}`}
-                    className="inline-flex items-center justify-center w-full bg-tinta hover:bg-marca text-crema font-bold h-12 rounded-xl transition-colors"
+                    className="inline-flex items-center justify-center w-full bg-marca hover:bg-marca-hondo text-crema font-medium h-12 rounded-full transition-colors"
                   >
                     Crear mi cuenta
                   </Link>
@@ -225,7 +215,7 @@ export default async function PedidoPage({ params, searchParams }: Props) {
                     href={linkPago}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center w-full bg-marca hover:bg-marca/90 text-crema font-bold h-14 rounded-xl text-lg transition-colors"
+                    className="inline-flex items-center justify-center w-full bg-marca hover:bg-marca-hondo text-crema font-medium h-14 rounded-full text-lg transition-colors"
                   >
                     <CreditCard className="w-5 h-5 mr-2" />
                     Ir a pagar
@@ -250,7 +240,7 @@ export default async function PedidoPage({ params, searchParams }: Props) {
               <h1 className="text-2xl font-heading font-semibold text-tinta mb-2">El pago no se pudo confirmar</h1>
               <p className="text-muted-foreground mb-6">No te cobramos nada. Podés intentarlo de nuevo cuando quieras.</p>
               {ebook?.slug && (
-                <Link href={`/ebooks/${ebook.slug}`} className="inline-block bg-marca hover:bg-marca/90 text-crema font-bold px-8 py-3 rounded-xl transition-colors">
+                <Link href={`/ebooks/${ebook.slug}`} className="inline-block bg-marca hover:bg-marca-hondo text-crema font-medium px-8 py-3 rounded-full transition-colors">
                   Volver al ebook
                 </Link>
               )}
@@ -266,6 +256,7 @@ export default async function PedidoPage({ params, searchParams }: Props) {
           )}
         </div>
       </div>
+      <PieSitio className="mt-16" />
     </main>
   )
 }

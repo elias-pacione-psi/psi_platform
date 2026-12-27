@@ -146,7 +146,7 @@ export function AgendaAdminPanel({ alumnos, pacientes = [], cohortes }: { alumno
                   <Input type="datetime-local" id="fecha_hora" name="fecha_hora" required className="bg-muted border-border h-10" disabled={isPending || !destino} />
                 </div>
                 {camposTipo}
-                <Button type="submit" disabled={isPending || !destino} className="w-full bg-marca hover:bg-marca/90 text-crema shadow-sm">
+                <Button type="submit" disabled={isPending || !destino} className="w-full">
                   {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <CalendarPlus className="w-4 h-4 mr-2" />} Agendar sesión
                 </Button>
               </form>
@@ -185,7 +185,7 @@ export function AgendaAdminPanel({ alumnos, pacientes = [], cohortes }: { alumno
                   <Input type="number" id="semanas" name="semanas" min="1" max="52" defaultValue="4" required className="bg-muted border-border h-10" disabled={isPending || !destino} />
                 </div>
                 {camposTipo}
-                <Button type="submit" disabled={isPending || !destino} className="w-full bg-noche hover:bg-noche/90 text-white shadow-sm">
+                <Button type="submit" disabled={isPending || !destino} className="w-full">
                   {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <CalendarPlus className="w-4 h-4 mr-2" />} Generar en lote
                 </Button>
               </form>

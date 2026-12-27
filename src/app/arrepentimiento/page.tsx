@@ -1,6 +1,7 @@
+import { EncabezadoSimple } from '@/components/EncabezadoSimple'
+import { PieSitio } from '@/components/PieSitio'
 import Link from 'next/link'
-import { ArrowLeft, Mail } from 'lucide-react'
-import { BrandMark } from '@/components/BrandMark'
+import { Mail } from 'lucide-react'
 import { DATOS_TITULAR, ULTIMA_ACTUALIZACION_LEGAL } from '@/utils/datos-titular'
 
 export const metadata = { title: 'Botón de arrepentimiento | Elias Pacione' }
@@ -16,19 +17,8 @@ export const metadata = { title: 'Botón de arrepentimiento | Elias Pacione' }
 
 export default function ArrepentimientoPage() {
   return (
-    <main className="min-h-screen bg-crema font-sans">
-      <header className="w-full bg-crema/90 backdrop-blur border-b border-tinta/10 px-6 py-4">
-        <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <BrandMark className="w-10 h-7 shrink-0 text-tinta" />
-            <span className="font-heading font-semibold text-lg tracking-tight text-tinta">Elias Pacione</span>
-          </Link>
-          <Link href="/" className="flex items-center gap-2 text-sm text-tinta/70 hover:text-tinta transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            Volver al inicio
-          </Link>
-        </div>
-      </header>
+    <main className="flex min-h-screen flex-col bg-crema font-sans">
+      <EncabezadoSimple volver={{ href: '/', texto: 'Volver al inicio' }} />
 
       <article className="max-w-3xl mx-auto px-6 py-12">
         <h1 className="text-4xl font-heading font-semibold text-tinta mb-3">Botón de arrepentimiento</h1>
@@ -124,9 +114,7 @@ export default function ArrepentimientoPage() {
         </p>
       </article>
 
-      <footer className="bg-noche text-nieve/60 py-8 text-center text-sm">
-        &copy; {new Date().getFullYear()} Elias Pacione.
-      </footer>
+      <PieSitio className="mt-auto" />
     </main>
   )
 }

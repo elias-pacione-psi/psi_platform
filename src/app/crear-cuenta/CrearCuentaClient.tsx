@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { MarcoIngreso, TituloIngreso } from '@/components/MarcoIngreso'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -44,11 +44,10 @@ export function CrearCuentaClient({ emailInicial, ordenId }: { emailInicial: str
 
   if (listo) {
     return (
-      <div className="min-h-screen bg-crema flex flex-col items-center justify-center p-4">
-        <Card className="w-full max-w-md shadow-lg border-border">
-          <CardContent className="pt-8 pb-8 text-center space-y-3">
+      <MarcoIngreso>
+          <div className="space-y-3 text-center">
             <CheckCircle2 className="w-12 h-12 text-marca mx-auto" />
-            <h1 className="text-2xl font-heading font-bold text-tinta">¡Cuenta creada!</h1>
+            <TituloIngreso titulo="¡Cuenta creada!" />
             {/* Nada de "te mandamos un email para confirmar": la cuenta se crea con
                 email_confirm: true (ver crear-cuenta/actions.ts) y no sale ningún mail.
                 El texto viejo dejaba a la persona esperando algo que nunca iba a llegar.
@@ -59,24 +58,19 @@ export function CrearCuentaClient({ emailInicial, ordenId }: { emailInicial: str
               <Link href="/login" className="text-marca underline underline-offset-2">Ingresar</Link>
               {' '}con la contraseña que acabás de elegir.
             </p>
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+      </MarcoIngreso>
     )
   }
 
   return (
-    <div className="min-h-screen bg-crema flex flex-col items-center justify-center p-4">
-      <Card className="w-full max-w-md shadow-lg border-border">
-        <CardHeader className="space-y-2 pb-6">
-          <CardTitle className="text-3xl font-heading text-center font-bold text-tinta">Creá tu cuenta</CardTitle>
-          <CardDescription className="text-center font-sans">
+    <MarcoIngreso>
+          <TituloIngreso titulo="Creá tu cuenta" />
+          <p className="mt-3 text-sm text-muted-foreground">
             Con la cuenta vas a poder volver a descargar lo que compraste cuando quieras,
             sin depender del link del email.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form action={handleSubmit} className="space-y-5">
+          </p>
+          <form action={handleSubmit} className="mt-5 space-y-5">
             {/* El id de la compra es lo que habilita el alta: la action exige que exista,
                 esté pagada, sin cuenta asociada, y que su email coincida con el de abajo.
                 Va oculto porque no es algo que la persona tenga que tipear — llega en la
@@ -144,7 +138,7 @@ export function CrearCuentaClient({ emailInicial, ordenId }: { emailInicial: str
               )}
             </div>
 
-            <Button type="submit" disabled={isPending || !passwordsMatch} className="w-full bg-marca hover:bg-marca/90 text-crema font-sans text-md h-12 rounded-lg">
+            <Button type="submit" size="lg" disabled={isPending || !passwordsMatch} className="h-12 w-full">
               {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Crear cuenta'}
             </Button>
 
@@ -166,8 +160,6 @@ export function CrearCuentaClient({ emailInicial, ordenId }: { emailInicial: str
               ¿Ya tenés cuenta? <Link href="/login" className="text-marca underline underline-offset-2">Ingresá</Link>
             </p>
           </form>
-        </CardContent>
-      </Card>
-    </div>
+    </MarcoIngreso>
   )
 }

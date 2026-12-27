@@ -53,7 +53,7 @@ export function BibliotecaClient({ recursos }: { recursos: Recurso[] }) {
                     </h3>
                   </div>
                 </div>
-                <Button variant="ghost" className="text-marca opacity-0 group-hover:opacity-100 transition-opacity">
+                <Button variant="ghost" className="text-marca opacity-0 group-hover:opacity-100 transition-opacity max-sm:hidden">
                   <PlayCircle className="w-5 h-5 mr-2" />
                   Abrir
                 </Button>
@@ -69,7 +69,7 @@ export function BibliotecaClient({ recursos }: { recursos: Recurso[] }) {
     <>
       <div className="bg-card rounded-2xl border border-border shadow-sm p-4 md:p-6">
         <Tabs defaultValue="documentos" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-6">
+          <TabsList className="grid w-full grid-cols-2 gap-y-1 md:grid-cols-4 mb-6">
             <TabsTrigger value="documentos">Libros</TabsTrigger>
             <TabsTrigger value="audios">Audios</TabsTrigger>
             <TabsTrigger value="videos">Videos</TabsTrigger>
@@ -88,9 +88,9 @@ export function BibliotecaClient({ recursos }: { recursos: Recurso[] }) {
           <div className="flex justify-between items-center p-4 bg-noche text-white shrink-0">
             <div className="flex items-center gap-3">
               {getIcon(selectedRecurso.tipo_contenido)}
-              <h2 className="font-heading font-bold text-xl">{selectedRecurso.titulo}</h2>
+              <h2 className="font-heading font-semibold text-xl">{selectedRecurso.titulo}</h2>
             </div>
-            <Button variant="ghost" onClick={() => setSelectedRecurso(null)} className="text-white hover:bg-white/20 rounded-full h-10 w-10 p-0">
+            <Button variant="ghost" onClick={() => setSelectedRecurso(null)} className="text-white hover:bg-white/20 h-10 w-10 p-0">
               <X className="h-6 w-6" />
             </Button>
           </div>
@@ -104,7 +104,7 @@ export function BibliotecaClient({ recursos }: { recursos: Recurso[] }) {
                   Este recurso se abrirá en una nueva pestaña fuera de la plataforma.
                 </p>
                 <a href={selectedRecurso.url_recurso} target="_blank" rel="noopener noreferrer">
-                  <Button className="bg-marca hover:bg-marca/90 text-crema font-bold h-12 px-8 rounded-full text-lg">
+                  <Button className="font-bold h-12 px-8 text-lg">
                     Ir al recurso
                   </Button>
                 </a>
@@ -126,7 +126,7 @@ export function BibliotecaClient({ recursos }: { recursos: Recurso[] }) {
                     variant="outline"
                     size="sm"
                     onClick={toggleFullscreen}
-                    className="text-tinta border-border bg-card hover:bg-muted font-semibold shadow-sm"
+                    className="text-tinta border-border bg-card hover:bg-muted font-semibold"
                   >
                     {isFullscreen ? <Minimize className="w-4 h-4 mr-2" /> : <Maximize className="w-4 h-4 mr-2" />}
                     {isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
@@ -147,7 +147,7 @@ export function BibliotecaClient({ recursos }: { recursos: Recurso[] }) {
                       onClick={toggleFullscreen}
                       // Fijo claro (no tokens de tema): flota sobre el visor de Drive/PDF,
                       // que es blanco sin importar el tema de la app.
-                      className="absolute top-4 left-4 z-50 bg-nieve/80 hover:bg-nieve text-noche shadow-md backdrop-blur-sm"
+                      className="absolute top-4 left-4 z-50 bg-nieve/80 hover:bg-nieve text-noche backdrop-blur-sm"
                     >
                       <Minimize className="w-5 h-5" />
                     </Button>

@@ -3,6 +3,7 @@ import { MessagesSquare, GraduationCap, CalendarCheck, ArrowRight, Users, Presen
 import { IlustracionSitio } from '@/components/IlustracionSitio'
 import { VideoHero } from '@/components/VideoHero'
 import { SiteHeader } from '@/components/SiteHeader'
+import { PieSitio } from '@/components/PieSitio'
 
 export const metadata = { title: 'Supervisiones | Elias Pacione' }
 
@@ -33,7 +34,7 @@ export default function SupervisionesPage() {
       <SiteHeader />
 
       {/* HERO */}
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-hero">
         <div className="max-w-5xl mx-auto px-6 pt-16 pb-16 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <p className="font-sans text-xs font-semibold tracking-[0.14em] uppercase text-marca mb-4">
@@ -48,7 +49,7 @@ export default function SupervisionesPage() {
             </p>
             <Link
               href="/?interes=supervision#contacto"
-              className="inline-flex items-center gap-2 bg-tinta text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca"
+              className="inline-flex items-center gap-2 bg-marca text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca-hondo"
             >
               Quiero más información <ArrowRight className="w-4 h-4" />
             </Link>
@@ -74,7 +75,7 @@ export default function SupervisionesPage() {
           quedara marcada como la de profesionales, con su explicación aparte: es la puerta
           de entrada de todo lo dirigido a colegas (supervisión, formaciones y cursos
           dedicados), frente a /cursos que es la oferta de público general. */}
-      <section className="bg-marca/5 border-b border-border">
+      <section className="bg-muted border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-4">
             <BadgeCheck className="mt-1 h-7 w-7 shrink-0 text-marca" strokeWidth={1.5} aria-hidden />
@@ -91,7 +92,7 @@ export default function SupervisionesPage() {
           </div>
           <Link
             href="/cursos"
-            className="shrink-0 inline-flex items-center gap-2 self-start md:self-auto rounded-full border border-tinta/20 px-5 py-2.5 font-sans text-sm font-medium text-tinta transition-colors hover:bg-tinta hover:text-crema"
+            className="shrink-0 inline-flex items-center gap-2 self-start md:self-auto rounded-full border-[1.5px] border-border bg-card px-5 py-2.5 font-sans text-sm font-medium text-tinta transition-colors hover:border-marca/50 hover:bg-muted"
           >
             ¿Buscás cursos abiertos? <ArrowRight className="w-4 h-4" />
           </Link>
@@ -99,7 +100,7 @@ export default function SupervisionesPage() {
       </section>
 
       {/* QUÉ ES — ilustración a la izquierda; en mobile el texto va primero (ver /cursos). */}
-      <section className="bg-gris-calido/50 dark:bg-card border-b border-border">
+      <section className="bg-card border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
           <div className="md:order-2">
             <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-5 tracking-tight">
@@ -169,7 +170,7 @@ export default function SupervisionesPage() {
       {/* FORMACIÓN PARA PROFESIONALES — Formaciones salió de la barra de navegación y
           pasó a vivir acá (minuta del psicólogo). La página /formaciones sigue existiendo
           con el detalle completo; esto es la puerta de entrada. */}
-      <section className="bg-gris-calido/50 dark:bg-card border-b border-border">
+      <section className="bg-card border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-16">
           <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
             Formación para profesionales
@@ -220,23 +221,25 @@ export default function SupervisionesPage() {
       </section>
 
       {/* CTA final */}
-      <section className="bg-tinta">
+      <section className="bg-hero">
         <div className="max-w-3xl mx-auto px-6 py-16 text-center">
-          <h2 className="text-crema text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
+          <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
             ¿Te interesa un espacio de supervisión?
           </h2>
-          <p className="font-serif text-crema/75 text-base leading-relaxed mb-8">
+          <p className="font-serif text-texto text-base leading-relaxed mb-8">
             La coordinación es por fuera de la plataforma: contanos tu situación y
             Elias te escribe para conversarlo.
           </p>
           <Link
             href="/?interes=supervision#contacto"
-            className="inline-flex items-center gap-2 bg-crema text-tinta px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca hover:text-crema"
+            className="inline-flex items-center gap-2 bg-marca text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca-hondo"
           >
             Quiero más información <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
+
+      <PieSitio />
     </main>
   )
 }

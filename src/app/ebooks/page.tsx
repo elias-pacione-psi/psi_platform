@@ -4,6 +4,7 @@ import { createClient } from '@/utils/supabase/server'
 import { resolverUrlRecurso } from '@/utils/r2'
 import { VideoHero } from '@/components/VideoHero'
 import { SiteHeader } from '@/components/SiteHeader'
+import { PieSitio } from '@/components/PieSitio'
 
 export const metadata = { title: 'ebooks | Elias Pacione' }
 
@@ -26,14 +27,19 @@ export default async function EbooksPage() {
   )
 
   return (
-    <main className="min-h-screen bg-crema font-sans">
+    <main className="flex min-h-screen flex-col bg-crema font-sans">
       <SiteHeader />
 
-      <div className="max-w-5xl mx-auto px-6 py-16">
-        <h1 className="text-4xl font-heading font-semibold text-tinta mb-3">ebooks</h1>
-        <p className="text-tinta/70 max-w-2xl mb-8 font-serif">
-          Material para leer a tu ritmo. Comprás y lo tenés al instante.
-        </p>
+      <section className="border-b border-border bg-hero">
+        <div className="mx-auto max-w-5xl px-6 py-14">
+          <h1 className="text-4xl font-heading font-semibold text-tinta mb-3">ebooks</h1>
+          <p className="text-texto max-w-2xl font-serif">
+            Material para leer a tu ritmo. Comprás y lo tenés al instante.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
 
         <div className="max-w-2xl mb-12">
           <VideoHero
@@ -72,13 +78,15 @@ export default async function EbooksPage() {
                   {e.descripcion && (
                     <p className="text-sm text-muted-foreground mt-1.5 line-clamp-2 flex-1">{e.descripcion}</p>
                   )}
-                  <p className="font-heading font-bold text-tinta mt-4">{formatoARS.format(e.precio_centavos / 100)}</p>
+                  <p className="font-heading font-semibold text-tinta mt-4">{formatoARS.format(e.precio_centavos / 100)}</p>
                 </div>
               </Link>
             ))}
           </div>
         )}
       </div>
+
+      <PieSitio />
     </main>
   )
 }

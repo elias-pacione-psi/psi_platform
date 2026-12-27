@@ -38,7 +38,7 @@ export default async function ProgramasPage() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-4xl font-heading font-bold text-tinta">
+        <h1 className="text-4xl font-heading font-semibold text-tinta">
           Mis programas
         </h1>
         <p className="text-lg font-sans text-tinta/70 mt-2">
@@ -49,7 +49,7 @@ export default async function ProgramasPage() {
       {programas && programas.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {programas.map((programa) => (
-            <Card key={programa.id} className="border-none shadow-md flex flex-col hover:shadow-lg transition-shadow">
+            <Card key={programa.id} className="flex flex-col transition-colors hover:border-marca/50">
               <CardHeader>
                 <CardTitle className="font-heading text-2xl text-tinta line-clamp-2">{programa.titulo}</CardTitle>
               </CardHeader>
@@ -58,7 +58,7 @@ export default async function ProgramasPage() {
                   {programa.descripcion}
                 </CardDescription>
                 <Link href={`/alumno/programas/${programa.id}`} className="mt-auto">
-                  <Button className="w-full bg-noche hover:bg-noche/90 text-white font-sans">
+                  <Button className="w-full font-sans">
                     <LayoutList className="w-4 h-4 mr-2" />
                     Ver contenido
                   </Button>
@@ -68,9 +68,9 @@ export default async function ProgramasPage() {
           ))}
         </div>
       ) : (
-        <div className="bg-card border-none shadow-sm rounded-xl p-12 text-center">
+        <div className="bg-card border border-border rounded-2xl p-12 text-center">
           <LayoutList className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-2xl font-heading font-bold text-tinta mb-2">Aún no hay programas</h3>
+          <h3 className="text-2xl font-heading font-semibold text-tinta mb-2">Aún no hay programas</h3>
           <p className="text-muted-foreground font-sans max-w-md mx-auto">
             Todavía no tenés programas asignados. Tu psicólogo va a habilitarte el contenido cuando corresponda.
           </p>

@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Poppins, Lora } from "next/font/google";
 import "./globals.css";
 
-// Tipografías del brief (Concepto 1): Poppins para todo el sistema y Lora
-// reservada para el claim de marca, igual que en el logo — "Elias Pacione"
-// en Poppins bold y "Psicología con sentido." en serif debajo.
+// Tipografías del brief (Concepto 1): Poppins para el cuerpo y la interfaz, Lora
+// para los títulos, las citas y el claim de marca.
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -14,6 +13,8 @@ const poppins = Poppins({
 const lora = Lora({
   variable: "--font-lora",
   subsets: ["latin"],
+  // La itálica real se usa en citas y saludos; sin cargarla el navegador la simula.
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {

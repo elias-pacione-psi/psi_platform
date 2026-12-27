@@ -42,7 +42,7 @@ export function ComprarEbookButton(
   if (!modo) {
     return (
       <div className="space-y-3">
-        <Button disabled className="w-full bg-tinta text-crema font-bold h-14 rounded-xl text-lg opacity-60 cursor-not-allowed">
+        <Button disabled className="w-full bg-tinta text-crema font-bold h-14 text-lg opacity-60 cursor-not-allowed">
           <ShoppingCart className="w-5 h-5 mr-2" />
           Comprar — próximamente
         </Button>
@@ -81,7 +81,7 @@ export function ComprarEbookButton(
 
   return (
     <>
-      <Button onClick={() => setOpen(true)} className="w-full bg-tinta hover:bg-marca text-crema font-bold h-14 rounded-xl text-lg">
+      <Button onClick={() => setOpen(true)} className="w-full font-bold h-14 text-lg">
         <ShoppingCart className="w-5 h-5 mr-2" />
         Comprar
       </Button>
@@ -110,7 +110,7 @@ export function ComprarEbookButton(
             <Button
               onClick={handleComprar}
               disabled={isPending || !email.trim()}
-              className="w-full bg-marca hover:bg-marca/90 text-crema font-bold h-12 rounded-xl"
+              className="w-full font-bold h-12"
             >
               {isPending ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : null}
               Ir a pagar

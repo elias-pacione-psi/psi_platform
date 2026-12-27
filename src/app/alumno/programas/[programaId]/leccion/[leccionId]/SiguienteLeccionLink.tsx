@@ -8,7 +8,7 @@ export function SiguienteLeccionLink({ programaId, siguiente }: { programaId: st
     <Link
       href={`/alumno/programas/${programaId}/leccion/${siguiente.id}`}
       title={siguiente.titulo}
-      className={cn(buttonVariants(), 'bg-tinta text-crema hover:bg-marca h-12 px-8 rounded-xl text-sm')}
+      className={cn(buttonVariants(), 'bg-tinta text-crema hover:bg-marca h-12 px-8 text-sm')}
     >
       Siguiente lección <ArrowRight className="w-5 h-5 ml-2" />
     </Link>

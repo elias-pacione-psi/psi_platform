@@ -101,10 +101,10 @@ export function AdminProgramasClient({ programas }: { programas: Programa[] }) {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-4xl font-heading font-bold text-tinta">Programas</h1>
+          <h1 className="text-4xl font-heading font-semibold text-tinta">Programas</h1>
           <p className="text-muted-foreground mt-2 font-sans">Carpetas temáticas de contenido para asignar a tus alumnos.</p>
         </div>
-        <Button onClick={() => openModal(null)} className="bg-marca hover:bg-marca/90 text-crema shadow-md">
+        <Button onClick={() => openModal(null)}>
           <Plus className="w-4 h-4 mr-2" />
           Crear programa
         </Button>
@@ -162,7 +162,7 @@ export function AdminProgramasClient({ programas }: { programas: Programa[] }) {
                   {/* bg-marca/text-crema y no bg-noche: `noche` no gira con el tema y
                       variant="default" deja el texto en primary-foreground, que en oscuro
                       es casi el mismo tono que el fondo del botón (ilegible). */}
-                  <Button variant="default" size="sm" onClick={() => router.push(`/psicologo/programas/${programa.id}`)} className="font-sans bg-marca hover:bg-marca/90 text-crema">
+                  <Button variant="default" size="sm" onClick={() => router.push(`/psicologo/programas/${programa.id}`)} className="font-sans">
                     Contenido
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
@@ -256,7 +256,7 @@ export function AdminProgramasClient({ programas }: { programas: Programa[] }) {
             {errorMsg && <p className="text-red-600 dark:text-red-400 text-sm">{errorMsg}</p>}
 
             <div className="flex justify-end pt-4">
-              <Button type="submit" disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema px-8">
+              <Button type="submit" disabled={isPending} className="px-8">
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Guardar programa"}
               </Button>
             </div>

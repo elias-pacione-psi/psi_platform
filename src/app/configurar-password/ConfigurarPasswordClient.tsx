@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { MarcoIngreso, TituloIngreso } from '@/components/MarcoIngreso'
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -68,16 +68,12 @@ export function ConfigurarPasswordClient() {
   }
 
   return (
-    <div className="min-h-screen bg-crema flex flex-col items-center justify-center p-4">
-      <Card className="w-full max-w-md shadow-lg border-border">
-        <CardHeader className="space-y-2 pb-6">
-          <CardTitle className="text-3xl font-heading text-center font-bold text-tinta">Configurar nueva contraseña</CardTitle>
-          <CardDescription className="text-center font-sans">
-            Ingresa tu nueva contraseña para acceder a la plataforma.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
+    <MarcoIngreso>
+          <TituloIngreso titulo="Creá tu contraseña" />
+          <p className="mt-3 text-sm text-muted-foreground">
+            Ingresá tu nueva contraseña para acceder a la plataforma.
+          </p>
+          <form onSubmit={handleSubmit} className="mt-5 space-y-5">
             <div className="space-y-2">
               <Label htmlFor="password" className="font-sans text-tinta">Nueva Contraseña</Label>
               <div className="relative">
@@ -127,12 +123,10 @@ export function ConfigurarPasswordClient() {
               )}
             </div>
 
-            <Button type="submit" disabled={isPending || !passwordsMatch} className="w-full bg-marca hover:bg-marca/90 text-crema font-sans text-md h-12 rounded-lg">
+            <Button type="submit" size="lg" disabled={isPending || !passwordsMatch} className="h-12 w-full">
               {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Guardar contraseña y entrar"}
             </Button>
           </form>
-        </CardContent>
-      </Card>
-    </div>
+    </MarcoIngreso>
   )
 }

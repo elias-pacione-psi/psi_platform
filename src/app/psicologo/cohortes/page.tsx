@@ -43,7 +43,7 @@ export default async function CohortesPage() {
     console.error('Error cargando formaciones:', errorCohortes)
     return (
       <div className="space-y-6 max-w-6xl mx-auto">
-        <h1 className="text-4xl font-heading font-bold text-tinta">Formaciones</h1>
+        <h1 className="text-4xl font-heading font-semibold text-tinta">Formaciones</h1>
         <div className="bg-red-50 dark:bg-red-950/20 border border-red-300 dark:border-red-900 text-red-700 dark:text-red-400 rounded-2xl p-6 font-sans space-y-2">
           <p className="font-bold">No se pudieron cargar las formaciones.</p>
           <p className="text-sm">{errorCohortes.message}</p>
@@ -81,7 +81,7 @@ export default async function CohortesPage() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       <div>
-        <h1 className="text-4xl font-heading font-bold text-tinta">Formaciones</h1>
+        <h1 className="text-4xl font-heading font-semibold text-tinta">Formaciones</h1>
         <p className="text-muted-foreground mt-2 font-sans">
           Camadas que cursan juntas. Inscribí alumnos y les das acceso al contenido automáticamente;
           con un horario cargado, además podés generarles las clases en la agenda.

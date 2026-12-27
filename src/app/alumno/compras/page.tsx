@@ -38,7 +38,7 @@ export default async function ComprasPage() {
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
       <div>
-        <h1 className="text-4xl font-heading font-bold text-tinta">Mis compras</h1>
+        <h1 className="text-4xl font-heading font-semibold text-tinta">Mis compras</h1>
         <p className="text-muted-foreground mt-2 font-sans">Los ebooks que compraste, para volver a descargarlos cuando quieras.</p>
       </div>
 

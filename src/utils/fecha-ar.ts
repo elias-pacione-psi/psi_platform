@@ -67,6 +67,20 @@ export function hora(iso: string | Date): string {
   )
 }
 
+/** "2026-12-27": el día calendario en Argentina para ese instante. */
+export function diaAR(instante: string | Date): string {
+  return new Intl.DateTimeFormat('en-CA', conZona({ year: 'numeric', month: '2-digit', day: '2-digit' })).format(new Date(instante))
+}
+
+/** "hoy a las 19:00", "mañana a las 19:00" o "el jueves 14 de enero a las 19:00". */
+export function cuandoAR(instante: string | Date, ahora: Date = new Date()): string {
+  const dia = diaAR(instante)
+  if (dia === diaAR(ahora)) return `hoy a las ${hora(instante)}`
+  // Argentina no tiene horario de verano: sumar 24 h siempre cae en el día siguiente.
+  if (dia === diaAR(new Date(ahora.getTime() + 24 * 60 * 60 * 1000))) return `mañana a las ${hora(instante)}`
+  return `el ${fechaLarga(instante).replace(',', '')} a las ${hora(instante)}`
+}
+
 /** "25 ago 2026, 21:00" — fecha y hora juntas en una línea. */
 export function fechaHoraCorta(iso: string | Date): string {
   return `${fechaCorta(iso)}, ${hora(iso)}`

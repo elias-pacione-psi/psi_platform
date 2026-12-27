@@ -37,7 +37,6 @@ export function ComprasClient({ compras }: { compras: Compra[] }) {
           {c.estado === 'pagada' ? (
             <Button
               size="sm" onClick={() => handleDescargar(c.id)} disabled={isPending}
-              className="bg-marca hover:bg-marca/90 text-crema"
             >
               {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Download className="w-4 h-4 mr-2" />}
               Descargar
