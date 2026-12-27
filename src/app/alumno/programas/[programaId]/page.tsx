@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Progress } from '@/components/ui/progress'
+import { Recorrido } from '@/components/Recorrido'
 import { PlayCircle, FileText, FileAudio, FileVideo, CheckCircle, ListChecks, ClipboardCheck, Image as ImageIcon } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -38,6 +38,18 @@ export default async function ProgramaDetallePage(props: { params: Promise<{ pro
   const hechas = (lecciones || []).filter(l => completadas.has(l.id)).length
   const porcentaje = total === 0 ? 0 : Math.round((hechas / total) * 100)
 
+  // Una estación por módulo (la entrega final no cuenta: va aparte, abajo).
+  const porModulo = (modulos || []).map((m) => ({
+    modulo: m,
+    items: (lecciones || []).filter((l) => l.modulo_id === m.id && l.tipo_contenido !== 'entrega'),
+  }))
+  const estaciones = porModulo.map(({ modulo, items }) => ({
+    id: modulo.id as string,
+    titulo: modulo.titulo as string,
+    completo: items.length > 0 && items.every((l) => completadas.has(l.id)),
+  }))
+  const actual = porModulo.findIndex(({ items }) => items.some((l) => !completadas.has(l.id)))
+
   const getIcon = (tipo: string) => {
     if (tipo === 'quiz') return <ListChecks className="w-5 h-5 text-marca" />
     if (tipo === 'entrega') return <ClipboardCheck className="w-5 h-5 text-marca" />
@@ -51,7 +63,7 @@ export default async function ProgramaDetallePage(props: { params: Promise<{ pro
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-4xl font-heading font-bold text-tinta">{programa.titulo}</h1>
+        <h1 className="text-4xl font-heading font-semibold text-tinta">{programa.titulo}</h1>
         <p className="text-lg font-sans text-tinta/70 mt-2">{programa.descripcion}</p>
 
         {/* La descripción ampliada es la misma que ve el público en /cursos (duración,
@@ -69,16 +81,16 @@ export default async function ProgramaDetallePage(props: { params: Promise<{ pro
       </div>
 
       {total > 0 && (
-        <div className="bg-card rounded-2xl border border-border shadow-sm p-5">
-          <div className="flex justify-between items-center text-sm font-medium text-tinta mb-2">
+        <div className="bg-card rounded-2xl border border-border p-5">
+          <div className="flex flex-wrap justify-between gap-2 text-sm font-medium text-tinta">
             <span>Tu progreso en el curso</span>
             <span>{hechas} de {total} lecciones · {porcentaje}%</span>
           </div>
-          <Progress value={porcentaje} className="h-3 w-full bg-tinta/10" />
+          {estaciones.length > 0 && <Recorrido estaciones={estaciones} actual={actual} />}
         </div>
       )}
 
-      <div className="bg-card rounded-2xl border border-border shadow-sm p-4 md:p-8">
+      <div className="bg-card rounded-2xl border border-border p-4 md:p-8">
         <h2 className="text-2xl font-heading font-semibold text-tinta mb-6">Contenido del programa</h2>
 
         {modulos && modulos.length > 0 ? (
@@ -87,10 +99,10 @@ export default async function ProgramaDetallePage(props: { params: Promise<{ pro
               const items = lecciones?.filter(l => l.modulo_id === modulo.id && l.tipo_contenido !== 'entrega') || []
               const hechasMod = items.filter(l => completadas.has(l.id)).length
               return (
-                <AccordionItem key={modulo.id} value={modulo.id} className="border border-border rounded-xl px-4 bg-muted/50 data-[state=open]:bg-card data-[state=open]:shadow-md transition-all">
+                <AccordionItem key={modulo.id} value={modulo.id} className="border border-border rounded-xl px-4 bg-muted/50 data-[state=open]:bg-card transition-colors">
                   <AccordionTrigger className="hover:no-underline py-4">
                     <div className="flex flex-col items-start text-left">
-                      <span className="font-heading font-bold text-xl text-tinta">{modulo.titulo}</span>
+                      <span className="font-heading font-semibold text-xl text-tinta">{modulo.titulo}</span>
                       {modulo.descripcion && <span className="font-sans text-sm text-muted-foreground mt-1 font-normal line-clamp-1">{modulo.descripcion}</span>}
                       <span className="text-xs text-marca font-semibold mt-1">{hechasMod}/{items.length} completadas</span>
                     </div>
@@ -104,7 +116,7 @@ export default async function ProgramaDetallePage(props: { params: Promise<{ pro
                           const done = completadas.has(leccion.id)
                           return (
                             <Link href={`/alumno/programas/${programa.id}/leccion/${leccion.id}`} key={leccion.id}>
-                              <Card className={`border-border hover:border-marca/50 hover:shadow-md hover:bg-muted transition-all duration-200 cursor-pointer group ${done ? 'bg-marca/5' : ''}`}>
+                              <Card className={`hover:border-marca/50 hover:bg-muted cursor-pointer group ${done ? 'bg-marca/5' : ''}`}>
                                 <CardContent className="p-4 flex items-center justify-between">
                                   <div className="flex items-center gap-4">
                                     <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${done ? 'bg-marca/15' : 'bg-crema group-hover:bg-marca/10'}`}>
@@ -136,18 +148,18 @@ export default async function ProgramaDetallePage(props: { params: Promise<{ pro
         {/* Trabajo Final Integrador (Entregas) */}
         {lecciones?.filter(l => l.tipo_contenido === 'entrega').map(entrega => (
           <div key={entrega.id} className="mt-8">
-            <Card className="border border-border rounded-xl bg-card shadow-sm">
+            <Card>
               <CardContent className="p-6 flex flex-col md:flex-row md:justify-between md:items-center gap-4">
                 <div className="flex gap-4 items-center">
                   <div className="w-12 h-12 bg-marca/10 text-marca rounded-full flex items-center justify-center shrink-0">
                     <ClipboardCheck className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-bold text-xl text-tinta">{entrega.titulo}</h3>
+                    <h3 className="font-heading font-semibold text-xl text-tinta">{entrega.titulo}</h3>
                   </div>
                 </div>
                 <Link href={`/alumno/programas/${programa.id}/leccion/${entrega.id}`}>
-                  <Button className="w-full md:w-auto bg-tinta text-crema hover:bg-marca transition-colors rounded-full px-8 py-5 text-base">
+                  <Button className="w-full md:w-auto px-8 py-5 text-base">
                     Abrir
                   </Button>
                 </Link>

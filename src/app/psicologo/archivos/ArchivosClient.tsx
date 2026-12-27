@@ -292,7 +292,6 @@ export function ArchivosClient({
           </Button>
           <Button
             size="sm"
-            className="bg-marca hover:bg-marca/90 text-white"
             onClick={() => fileInputRef.current?.click()}
             disabled={!!subiendo}
           >
@@ -475,7 +474,7 @@ export function ArchivosClient({
             <Input value={nombreCarpeta} onChange={(e) => setNombreCarpeta(e.target.value)} className="bg-card border-border" autoFocus />
           </div>
           <div className="flex justify-end pt-2">
-            <Button onClick={handleCrearCarpeta} disabled={isPending || !nombreCarpeta.trim()} className="bg-marca hover:bg-marca/90 text-white">
+            <Button onClick={handleCrearCarpeta} disabled={isPending || !nombreCarpeta.trim()}>
               {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null} Crear
             </Button>
           </div>
@@ -493,7 +492,7 @@ export function ArchivosClient({
             <Input value={nombreNuevo} onChange={(e) => setNombreNuevo(e.target.value)} className="bg-card border-border" autoFocus />
           </div>
           <div className="flex justify-end pt-2">
-            <Button onClick={handleRenombrar} disabled={isPending || !nombreNuevo.trim()} className="bg-marca hover:bg-marca/90 text-white">
+            <Button onClick={handleRenombrar} disabled={isPending || !nombreNuevo.trim()}>
               {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null} Guardar
             </Button>
           </div>
@@ -553,7 +552,7 @@ export function ArchivosClient({
             </div>
           </div>
           <div className="flex justify-end pt-2">
-            <Button onClick={handleAsignar} disabled={isPending || !moduloElegido || !tituloLeccion.trim()} className="bg-marca hover:bg-marca/90 text-white">
+            <Button onClick={handleAsignar} disabled={isPending || !moduloElegido || !tituloLeccion.trim()}>
               {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Check className="w-4 h-4 mr-2" />} Asignar
             </Button>
           </div>

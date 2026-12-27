@@ -55,7 +55,7 @@ export default async function OpinionesPage() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-4xl font-heading font-bold text-tinta">Opiniones</h1>
+        <h1 className="text-4xl font-heading font-semibold text-tinta">Opiniones</h1>
         <p className="text-muted-foreground mt-2 font-sans">
           Lo que los alumnos respondieron sobre tus cursos. Es privado: solo lo ves vos.
         </p>
@@ -76,17 +76,17 @@ export default async function OpinionesPage() {
             <div className="bg-card border border-border rounded-2xl p-5">
               <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">Promedio general</p>
               <div className="flex items-center gap-2">
-                <span className="text-3xl font-heading font-bold text-tinta">{promedioGeneral.toFixed(1)}</span>
+                <span className="text-3xl font-heading font-semibold text-tinta">{promedioGeneral.toFixed(1)}</span>
                 <Estrellas n={Math.round(promedioGeneral)} />
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-5">
               <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">Respuestas</p>
-              <span className="text-3xl font-heading font-bold text-tinta">{opiniones.length}</span>
+              <span className="text-3xl font-heading font-semibold text-tinta">{opiniones.length}</span>
             </div>
             <div className="bg-card border border-border rounded-2xl p-5">
               <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">Cursos con feedback</p>
-              <span className="text-3xl font-heading font-bold text-tinta">{resumen.length}</span>
+              <span className="text-3xl font-heading font-semibold text-tinta">{resumen.length}</span>
             </div>
           </div>
 

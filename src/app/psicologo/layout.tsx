@@ -1,5 +1,5 @@
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/app-sidebar/app-sidebar"
+import { Encabezado } from '@/components/Encabezado'
+import { ContenidoApp } from '@/components/ContenidoApp'
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 
@@ -26,16 +26,11 @@ export default async function AdminLayout({
   }
 
   return (
-    <SidebarProvider>
-      <AppSidebar userRole="psicologo" />
-      <main className="flex-1 min-h-screen bg-crema/30 overflow-x-hidden flex flex-col">
-        <div className="p-4 flex items-center border-b border-border bg-card sticky top-0 z-10 shrink-0">
-          <SidebarTrigger className="text-tinta" />
-        </div>
-        <div className="p-6 md:p-8 flex-1">
-          {children}
-        </div>
+    <div className="flex min-h-screen flex-col bg-crema">
+      <Encabezado esPsicologo />
+      <main className="flex-1">
+        <ContenidoApp>{children}</ContenidoApp>
       </main>
-    </SidebarProvider>
+    </div>
   )
 }

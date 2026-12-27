@@ -26,7 +26,7 @@ export default async function EntregasPage() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       <div>
-        <h1 className="text-4xl font-heading font-bold text-tinta">Entregas</h1>
+        <h1 className="text-4xl font-heading font-semibold text-tinta">Entregas</h1>
         <p className="text-muted-foreground mt-2 font-sans">Trabajos que subieron los alumnos. Descargalos, dejá tu devolución y marcalos como revisados.</p>
       </div>
       <EntregasClient entregas={entregasFirmadas} />

@@ -3,6 +3,8 @@ import { ArrowRight } from 'lucide-react'
 import { CarruselFotos } from '@/components/CarruselFotos'
 import { GaleriaFotos } from '@/components/GaleriaFotos'
 import { SiteHeader } from '@/components/SiteHeader'
+import { PieSitio } from '@/components/PieSitio'
+import { DATOS_TITULAR } from '@/utils/datos-titular'
 import { listarGaleriaQuienSoy } from '@/utils/galeria-quien-soy'
 import {
   CITA,
@@ -37,7 +39,7 @@ export default async function QuienSoyPage() {
       <SiteHeader />
 
       {/* PRESENTACIÓN */}
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-hero">
         <div className="max-w-5xl mx-auto px-6 pt-16 pb-16 grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.55fr)] gap-12 items-center">
           <CarruselFotos
             fotos={FOTOS_PERFIL}
@@ -62,19 +64,19 @@ export default async function QuienSoyPage() {
             <p className="font-serif italic text-tinta/60 text-sm leading-relaxed border-l-2 border-marca pl-4 mb-5">
               &ldquo;{CITA}&rdquo;
             </p>
-            <p className="text-xs text-muted-foreground mb-8">{COLEGIATURA}</p>
+            <p className="text-xs text-muted-foreground mb-8">{COLEGIATURA} · {DATOS_TITULAR.matricula}</p>
 
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/?interes=terapia_individual#contacto"
-                className="inline-flex items-center gap-2 bg-tinta text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca"
+                className="inline-flex items-center gap-2 bg-marca text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca-hondo"
               >
                 Escribirle a Elias <ArrowRight className="w-4 h-4" />
               </Link>
               {albumes.length > 0 && (
                 <Link
                   href="#galeria"
-                  className="inline-flex items-center rounded-full border border-tinta/20 px-6 py-3.5 font-medium text-base text-tinta transition-colors hover:bg-tinta hover:text-crema"
+                  className="inline-flex items-center rounded-full border-[1.5px] border-border bg-card px-6 py-3.5 font-medium text-base text-tinta transition-colors hover:border-marca/50 hover:bg-muted"
                 >
                   Ver fotos
                 </Link>
@@ -85,7 +87,7 @@ export default async function QuienSoyPage() {
       </section>
 
       {/* CÓMO TRABAJA */}
-      <section className="bg-gris-calido/50 dark:bg-card border-b border-border">
+      <section className="bg-card border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12">
           <div>
             <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
@@ -105,7 +107,7 @@ export default async function QuienSoyPage() {
               Enfoques terapéuticos
             </h3>
             <ul className="flex flex-wrap gap-2">
-              <li className="bg-tinta text-crema text-xs px-3 py-1.5 rounded-full border border-tinta">
+              <li className="bg-marca text-crema text-xs px-3 py-1.5 rounded-full border border-marca">
                 {ENFOQUE_PRINCIPAL} · especialidad
               </li>
               {otrosEnfoques.map((item) => (
@@ -150,7 +152,7 @@ export default async function QuienSoyPage() {
           </div>
           <Link
             href="/psicologia-y-fe"
-            className="shrink-0 inline-flex items-center gap-2 self-start md:self-auto rounded-full border border-tinta/20 px-5 py-2.5 font-sans text-sm font-medium text-tinta transition-colors hover:bg-tinta hover:text-crema"
+            className="shrink-0 inline-flex items-center gap-2 self-start md:self-auto rounded-full border-[1.5px] border-border bg-card px-5 py-2.5 font-sans text-sm font-medium text-tinta transition-colors hover:border-marca/50 hover:bg-muted"
           >
             Conocer Psicología y Fe <ArrowRight className="w-4 h-4" />
           </Link>
@@ -158,7 +160,7 @@ export default async function QuienSoyPage() {
       </section>
 
       {/* DÓNDE Y CÓMO ATIENDE */}
-      <section className="bg-gris-calido/50 dark:bg-card border-b border-border">
+      <section className="bg-card border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-16">
           <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
             Dónde y cómo atiende
@@ -201,23 +203,25 @@ export default async function QuienSoyPage() {
       )}
 
       {/* CTA final */}
-      <section className="bg-tinta">
+      <section className="bg-hero">
         <div className="max-w-3xl mx-auto px-6 py-16 text-center">
-          <h2 className="text-crema text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
+          <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
             ¿Querés conocer más?
           </h2>
-          <p className="font-serif text-crema/75 text-base leading-relaxed mb-8">
+          <p className="font-serif text-texto text-base leading-relaxed mb-8">
             Contanos qué te interesa y Elias te escribe: una primera consulta, un curso,
             una supervisión o una formación.
           </p>
           <Link
             href="/#contacto"
-            className="inline-flex items-center gap-2 bg-crema text-tinta px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca hover:text-crema"
+            className="inline-flex items-center gap-2 bg-marca text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca-hondo"
           >
             Quiero más información <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
+
+      <PieSitio />
     </main>
   )
 }

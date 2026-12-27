@@ -3,6 +3,7 @@ import { HeartHandshake, UserRound, MessageCircleHeart, ArrowRight, ShieldCheck,
 import { IlustracionSitio } from '@/components/IlustracionSitio'
 import { VideoHero } from '@/components/VideoHero'
 import { SiteHeader } from '@/components/SiteHeader'
+import { PieSitio } from '@/components/PieSitio'
 
 export const metadata = { title: 'Terapia individual | Elias Pacione' }
 
@@ -33,7 +34,7 @@ export default function TerapiaIndividualPage() {
       <SiteHeader />
 
       {/* HERO */}
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-hero">
         <div className="max-w-5xl mx-auto px-6 pt-16 pb-16 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <p className="font-sans text-xs font-semibold tracking-[0.14em] uppercase text-marca mb-4">
@@ -48,7 +49,7 @@ export default function TerapiaIndividualPage() {
             </p>
             <Link
               href="/?interes=terapia_individual#contacto"
-              className="inline-flex items-center gap-2 bg-tinta text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca"
+              className="inline-flex items-center gap-2 bg-marca text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca-hondo"
             >
               Quiero más información <ArrowRight className="w-4 h-4" />
             </Link>
@@ -71,7 +72,7 @@ export default function TerapiaIndividualPage() {
       </section>
 
       {/* QUÉ ES — ilustración a la izquierda; en mobile el texto va primero (ver /cursos). */}
-      <section className="bg-gris-calido/50 dark:bg-card border-b border-border">
+      <section className="bg-card border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
           <div className="md:order-2">
             <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-5 tracking-tight">
@@ -141,23 +142,25 @@ export default function TerapiaIndividualPage() {
       </section>
 
       {/* CTA final */}
-      <section className="bg-tinta">
+      <section className="bg-hero">
         <div className="max-w-3xl mx-auto px-6 py-16 text-center">
-          <h2 className="text-crema text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
+          <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
             ¿Querés empezar tu proceso?
           </h2>
-          <p className="font-serif text-crema/75 text-base leading-relaxed mb-8">
+          <p className="font-serif text-texto text-base leading-relaxed mb-8">
             Contanos brevemente qué te trae por acá y Elias te escribe para coordinar
             una primera consulta.
           </p>
           <Link
             href="/?interes=terapia_individual#contacto"
-            className="inline-flex items-center gap-2 bg-crema text-tinta px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca hover:text-crema"
+            className="inline-flex items-center gap-2 bg-marca text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca-hondo"
           >
             Quiero más información <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
+
+      <PieSitio />
     </main>
   )
 }

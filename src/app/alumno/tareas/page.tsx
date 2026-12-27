@@ -68,7 +68,7 @@ export default async function TareasPage() {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-4xl font-heading font-bold text-tinta">Tareas</h1>
+        <h1 className="text-4xl font-heading font-semibold text-tinta">Tareas</h1>
         <p className="text-muted-foreground mt-2 font-sans">
           Todos los trabajos que tu psicólogo asignó, de todos tus programas, en un solo lugar.
         </p>
@@ -77,7 +77,7 @@ export default async function TareasPage() {
       {tareas.length === 0 ? (
         <div className="bg-card border border-border rounded-2xl shadow-sm p-12 text-center">
           <ClipboardList className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-xl font-heading font-bold text-tinta mb-2">Sin trabajos asignados</h3>
+          <h3 className="text-xl font-heading font-semibold text-tinta mb-2">Sin trabajos asignados</h3>
           <p className="text-muted-foreground font-sans">Todavía no tenés ninguna entrega pendiente.</p>
         </div>
       ) : (
@@ -106,7 +106,7 @@ export default async function TareasPage() {
                     <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1 truncate">
                       {t.programas?.titulo}
                     </p>
-                    <h3 className={`font-heading font-bold text-lg text-tinta ${entregado ? 'line-through text-muted-foreground' : ''}`}>
+                    <h3 className={`font-heading font-semibold text-lg text-tinta ${entregado ? 'line-through text-muted-foreground' : ''}`}>
                       {t.titulo}
                     </h3>
                   </div>

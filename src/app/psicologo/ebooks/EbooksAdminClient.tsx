@@ -72,7 +72,7 @@ export function EbooksAdminClient({ ebooks }: { ebooks: Ebook[] }) {
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <Button onClick={() => abrirModal(null)} className="bg-marca hover:bg-marca/90 text-crema">
+        <Button onClick={() => abrirModal(null)}>
           <Plus className="w-4 h-4 mr-2" /> Nuevo ebook
         </Button>
       </div>
@@ -125,7 +125,7 @@ export function EbooksAdminClient({ ebooks }: { ebooks: Ebook[] }) {
                     <div className="flex justify-end gap-1">
                       {e.estado === 'publicado' && (
                         <a href={`/ebooks/${e.slug}`} target="_blank" rel="noopener noreferrer">
-                          <Button variant="ghost" size="sm" className="h-8 px-2 text-blue-600 dark:text-blue-400" title="Ver en la tienda">
+                          <Button variant="ghost" size="sm" className="h-8 px-2 text-marca" title="Ver en la tienda">
                             <ExternalLink className="w-4 h-4" />
                           </Button>
                         </a>
@@ -221,7 +221,7 @@ export function EbooksAdminClient({ ebooks }: { ebooks: Ebook[] }) {
             {errorMsg && <p className="text-red-600 dark:text-red-400 text-sm">{errorMsg}</p>}
 
             <div className="flex justify-end pt-2">
-              <Button type="submit" disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema px-8">
+              <Button type="submit" disabled={isPending} className="px-8">
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Guardar'}
               </Button>
             </div>

@@ -71,9 +71,9 @@ export default async function LeccionPage(props: { params: Promise<{ programaId:
   const Header = (
     <div className="mb-6 flex items-center gap-4">
       <Link href={`/alumno/programas/${programaId}`}>
-        <Button variant="outline" size="icon" className="rounded-full"><ArrowLeft className="w-4 h-4" /></Button>
+        <Button variant="outline" size="icon"><ArrowLeft className="w-4 h-4" /></Button>
       </Link>
-      <h1 className="text-3xl font-heading font-bold text-tinta">{leccion.titulo}</h1>
+      <h1 className="text-3xl font-heading font-semibold text-tinta">{leccion.titulo}</h1>
     </div>
   )
 
@@ -120,7 +120,7 @@ export default async function LeccionPage(props: { params: Promise<{ programaId:
           </div>
         )}
         <div className="bg-card rounded-2xl border border-border shadow-sm p-6 md:p-8">
-          <h2 className="text-xl font-heading font-bold text-tinta flex items-center gap-2 mb-4"><ClipboardCheck className="w-5 h-5 text-marca" /> Tu entrega</h2>
+          <h2 className="text-xl font-heading font-semibold text-tinta flex items-center gap-2 mb-4"><ClipboardCheck className="w-5 h-5 text-marca" /> Tu entrega</h2>
           {entrega?.archivo_firmado && (
             <p className="text-sm text-muted-foreground mb-4">Archivo actual: <a href={entrega.archivo_firmado} target="_blank" rel="noreferrer" className="text-marca underline">ver mi entrega</a></p>
           )}

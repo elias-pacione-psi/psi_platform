@@ -163,7 +163,7 @@ export function BibliotecaAdminClient({ recursos, alumnos }: { recursos: any[], 
           onChange={(e) => setSearchTerm(e.target.value)}
           className="max-w-md bg-card"
         />
-        <Button onClick={() => setOpen(true)} className="bg-marca hover:bg-marca/90 text-crema font-bold rounded-xl h-11 px-6 shadow-sm shrink-0">
+        <Button onClick={() => setOpen(true)} className="font-bold h-11 px-6 shrink-0">
           <Plus className="mr-2 h-5 w-5" /> Añadir material
         </Button>
       </div>
@@ -236,7 +236,7 @@ export function BibliotecaAdminClient({ recursos, alumnos }: { recursos: any[], 
             </div>
 
             <div className="pt-4 flex justify-end">
-              <Button type="submit" disabled={isPending || uploading} className="bg-noche hover:bg-noche/90 text-white w-full sm:w-auto px-8">
+              <Button type="submit" disabled={isPending || uploading} className="w-full sm:w-auto px-8">
                 {isPending || uploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Guardar recurso"}
               </Button>
             </div>
@@ -251,7 +251,7 @@ export function BibliotecaAdminClient({ recursos, alumnos }: { recursos: any[], 
           return (
         <div key={seccion.clave} className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
           <div className="px-5 py-3 border-b border-border flex items-center justify-between">
-            <h2 className="font-heading font-bold text-tinta">{seccion.titulo}</h2>
+            <h2 className="font-heading font-semibold text-tinta">{seccion.titulo}</h2>
             <span className="text-xs text-muted-foreground">
               {deLaSeccion.length} {deLaSeccion.length === 1 ? 'recurso' : 'recursos'}
             </span>
@@ -301,7 +301,7 @@ export function BibliotecaAdminClient({ recursos, alumnos }: { recursos: any[], 
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
                       <a href={rec.url_abrible || rec.url_recurso} target="_blank" rel="noopener noreferrer">
-                        <Button variant="ghost" size="sm" className="h-8 px-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-400 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40">
+                        <Button variant="ghost" size="sm" className="h-8 px-2 text-marca">
                           Abrir
                         </Button>
                       </a>
@@ -384,7 +384,7 @@ export function BibliotecaAdminClient({ recursos, alumnos }: { recursos: any[], 
             </div>
 
             <div className="pt-4 flex justify-end">
-              <Button onClick={handleAssign} disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema w-full sm:w-auto px-8">
+              <Button onClick={handleAssign} disabled={isPending} className="w-full sm:w-auto px-8">
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Actualizar accesos"}
               </Button>
             </div>

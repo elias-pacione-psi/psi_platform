@@ -3,6 +3,7 @@ import { PlayCircle, BookOpen, ClipboardCheck, ArrowRight, Clock, Users, Present
 import { IlustracionSitio } from '@/components/IlustracionSitio'
 import { DescripcionPrograma } from '@/components/DescripcionPrograma'
 import { SiteHeader } from '@/components/SiteHeader'
+import { PieSitio } from '@/components/PieSitio'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { createClient } from '@/utils/supabase/server'
 import { VideoHero } from '@/components/VideoHero'
@@ -148,7 +149,7 @@ function ListaProgramas({
                   />
                   <Link
                     href={`/?interes=${interes}#contacto`}
-                    className="inline-flex items-center gap-2 mt-6 bg-tinta text-crema px-6 py-2.5 rounded-full font-medium text-sm transition-colors hover:bg-marca"
+                    className="inline-flex items-center gap-2 mt-6 bg-marca text-crema px-6 py-2.5 rounded-full font-medium text-sm transition-colors hover:bg-marca-hondo"
                   >
                     Quiero más información <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -197,7 +198,7 @@ export default async function CursosPage() {
       <SiteHeader />
 
       {/* HERO */}
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-hero">
         <div className="max-w-5xl mx-auto px-6 pt-16 pb-16 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <p className="font-sans text-xs font-semibold tracking-[0.14em] uppercase text-marca mb-4">
@@ -212,7 +213,7 @@ export default async function CursosPage() {
             </p>
             <Link
               href="/?interes=curso#contacto"
-              className="inline-flex items-center gap-2 bg-tinta text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca"
+              className="inline-flex items-center gap-2 bg-marca text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca-hondo"
             >
               Quiero más información <ArrowRight className="w-4 h-4" />
             </Link>
@@ -240,7 +241,7 @@ export default async function CursosPage() {
           programa, así que quien llegaba leyendo "no hay clases en vivo ni fechas" se
           encontraba con una cursada de 8 semanas. Acá se dice una sola vez qué es cada
           formato, lado a lado y con las mismas tres preguntas, y la lista se agrupa igual. */}
-      <section className="bg-gris-calido/50 dark:bg-card border-b border-border">
+      <section className="bg-card border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-16">
           <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-3 tracking-tight">
             Dos formas de cursar
@@ -366,7 +367,7 @@ export default async function CursosPage() {
           qué había del otro lado. Acá, al final, explica a quién habla y qué encuentra
           (Supervisiones es la puerta de entrada de todo lo dirigido a profesionales: ver
           SiteHeader). */}
-      <section className="bg-marca/5 border-b border-border">
+      <section className="bg-muted border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-12 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-4">
             <Users className="mt-1 h-7 w-7 shrink-0 text-marca" strokeWidth={1.5} aria-hidden />
@@ -383,7 +384,7 @@ export default async function CursosPage() {
           </div>
           <Link
             href="/supervisiones"
-            className="shrink-0 inline-flex items-center gap-2 self-start md:self-auto rounded-full border border-tinta/20 px-5 py-2.5 font-sans text-sm font-medium text-tinta transition-colors hover:bg-tinta hover:text-crema"
+            className="shrink-0 inline-flex items-center gap-2 self-start md:self-auto rounded-full border-[1.5px] border-border bg-card px-5 py-2.5 font-sans text-sm font-medium text-tinta transition-colors hover:border-marca/50 hover:bg-muted"
           >
             Ver supervisiones y formaciones <ArrowRight className="w-4 h-4" />
           </Link>
@@ -391,23 +392,25 @@ export default async function CursosPage() {
       </section>
 
       {/* CTA final */}
-      <section className="bg-tinta">
+      <section className="bg-hero">
         <div className="max-w-3xl mx-auto px-6 py-16 text-center">
-          <h2 className="text-crema text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
+          <h2 className="text-tinta text-2xl md:text-3xl font-heading font-semibold mb-4 tracking-tight">
             ¿Te interesa este curso?
           </h2>
-          <p className="font-serif text-crema/75 text-base leading-relaxed mb-8">
+          <p className="font-serif text-texto text-base leading-relaxed mb-8">
             Los cursos no se compran online: contanos qué te interesa y Elias te
             escribe para coordinar el acceso.
           </p>
           <Link
             href="/?interes=curso#contacto"
-            className="inline-flex items-center gap-2 bg-crema text-tinta px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca hover:text-crema"
+            className="inline-flex items-center gap-2 bg-marca text-crema px-8 py-3.5 rounded-full font-medium text-base transition-colors hover:bg-marca-hondo"
           >
             Quiero más información <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
+
+      <PieSitio />
     </main>
   )
 }

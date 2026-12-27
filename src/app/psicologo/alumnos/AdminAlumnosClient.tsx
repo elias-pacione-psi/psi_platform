@@ -211,7 +211,7 @@ export function AdminAlumnosClient({ alumnos, todosLosProgramas, solicitudes }: 
                     size="sm"
                     onClick={() => abrirAprobacion(req)}
                     disabled={isPending}
-                    className="font-sans bg-marca hover:bg-marca/90 text-crema"
+                    className="font-sans"
                   >
                     <Check className="w-4 h-4 mr-2" />
                     Aprobar
@@ -241,9 +241,9 @@ export function AdminAlumnosClient({ alumnos, todosLosProgramas, solicitudes }: 
         <CrearAlumnoDialog todosLosProgramas={todosLosProgramas} />
       </div>
       <Tabs defaultValue="activos" className="w-full">
-        <TabsList className="grid w-full grid-cols-4 mb-6 h-12 bg-card border border-border">
-          <TabsTrigger value="activos" className="font-sans font-bold text-tinta data-[state=active]:bg-crema">Activos</TabsTrigger>
-          <TabsTrigger value="suspendidos" className="font-sans font-bold text-tinta data-[state=active]:bg-crema relative">
+        <TabsList className="grid w-full grid-cols-2 gap-y-1 mb-6 sm:grid-cols-4 sm:h-12">
+          <TabsTrigger value="activos" className="font-sans font-medium">Activos</TabsTrigger>
+          <TabsTrigger value="suspendidos" className="font-sans font-medium relative">
             Suspendidos
             {suspendidos.length > 0 && (
               <span className="absolute top-1 right-2 bg-orange-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">
@@ -251,10 +251,10 @@ export function AdminAlumnosClient({ alumnos, todosLosProgramas, solicitudes }: 
               </span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="historial" className="font-sans font-bold text-tinta data-[state=active]:bg-crema">
+          <TabsTrigger value="historial" className="font-sans font-medium">
             Historial
           </TabsTrigger>
-          <TabsTrigger value="solicitudes" className="font-sans font-bold text-tinta data-[state=active]:bg-crema relative">
+          <TabsTrigger value="solicitudes" className="font-sans font-medium relative">
             Solicitudes
             {consultas.length > 0 && (
               <span className="absolute top-1 right-2 bg-marca text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">
@@ -328,7 +328,7 @@ export function AdminAlumnosClient({ alumnos, todosLosProgramas, solicitudes }: 
             <AlertDialogAction
               onClick={(e) => { e.preventDefault(); handleAprobar() }}
               disabled={isPending}
-              className="bg-marca hover:bg-marca/90 text-crema font-sans"
+              className="font-sans"
             >
               {isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Check className="w-4 h-4 mr-2" />}
               Aprobar e invitar

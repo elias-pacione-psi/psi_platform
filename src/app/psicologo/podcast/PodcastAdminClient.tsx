@@ -104,7 +104,7 @@ export function PodcastAdminClient({ episodios }: { episodios: Episodio[] }) {
         <a href="/podcast" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-marca hover:underline">
           Ver la página pública <ExternalLink className="w-3.5 h-3.5" />
         </a>
-        <Button onClick={() => abrirModal(null)} className="bg-marca hover:bg-marca/90 text-crema">
+        <Button onClick={() => abrirModal(null)}>
           <Plus className="w-4 h-4 mr-2" /> Nuevo episodio
         </Button>
       </div>
@@ -235,7 +235,7 @@ export function PodcastAdminClient({ episodios }: { episodios: Episodio[] }) {
             {errorMsg && <p className="text-red-600 dark:text-red-400 text-sm">{errorMsg}</p>}
 
             <div className="flex justify-end pt-2">
-              <Button type="submit" disabled={isPending || midiendo} className="bg-marca hover:bg-marca/90 text-crema px-8">
+              <Button type="submit" disabled={isPending || midiendo} className="px-8">
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Guardar'}
               </Button>
             </div>

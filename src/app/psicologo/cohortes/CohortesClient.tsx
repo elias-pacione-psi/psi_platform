@@ -304,7 +304,7 @@ export function CohortesClient({
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <Button onClick={() => openFormModal(null)} className="bg-marca hover:bg-marca/90 text-crema">
+        <Button onClick={() => openFormModal(null)}>
           <Plus className="w-4 h-4 mr-2" /> Crear formación
         </Button>
       </div>
@@ -331,7 +331,7 @@ export function CohortesClient({
               <div key={c.id} className="bg-card border border-border rounded-xl shadow-sm p-5 space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <h3 className="font-heading font-bold text-xl text-tinta">{c.nombre}</h3>
+                    <h3 className="font-heading font-semibold text-xl text-tinta">{c.nombre}</h3>
                     <div className="flex flex-wrap gap-1.5 mt-1.5">
                       {c.programas.length === 0
                         ? <span className="text-sm text-muted-foreground">Sin programas asignados</span>
@@ -667,7 +667,7 @@ export function CohortesClient({
             <div className="sticky -bottom-4 -mx-4 -mb-4 flex flex-col gap-2 border-t border-border bg-crema px-4 py-3">
               {errorMsg && <p className="text-red-600 dark:text-red-400 text-sm">{errorMsg}</p>}
               <div className="flex justify-end">
-                <Button type="submit" disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema px-8">
+                <Button type="submit" disabled={isPending} className="px-8">
                   {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Guardar"}
                 </Button>
               </div>
@@ -698,7 +698,7 @@ export function CohortesClient({
               {alumnos.length === 0 && <p className="text-sm text-center text-muted-foreground py-4">No hay alumnos activos.</p>}
             </div>
             <div className="flex justify-end">
-              <Button onClick={handleEnroll} disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema px-8">
+              <Button onClick={handleEnroll} disabled={isPending} className="px-8">
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Guardar inscripción"}
               </Button>
             </div>
@@ -756,7 +756,7 @@ export function CohortesClient({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isPending}>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={(e) => { e.preventDefault(); handleAjustar() }} disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema">
+            <AlertDialogAction onClick={(e) => { e.preventDefault(); handleAjustar() }} disabled={isPending}>
               {isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null} Ajustar
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -925,7 +925,7 @@ export function CohortesClient({
             <Button
               type="button"
               onClick={() => setOpenBucket(false)}
-              className="bg-marca hover:bg-marca/90 text-crema h-8 text-xs px-4"
+              className="h-8 text-xs px-4"
             >
               Listo
             </Button>

@@ -49,7 +49,7 @@ export function CrearAlumnoDialog({ todosLosProgramas }: { todosLosProgramas: an
   return (
     <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) setErrorMsg(null) }}>
       <DialogTrigger render={
-        <Button className="bg-marca hover:bg-marca/90 text-crema font-sans">
+        <Button className="font-sans">
           <UserPlus className="w-4 h-4 mr-2" />
           Crear alumno
         </Button>
@@ -137,7 +137,7 @@ export function CrearAlumnoDialog({ todosLosProgramas }: { todosLosProgramas: an
           {errorMsg && <p className="text-red-600 dark:text-red-400 text-sm">{errorMsg}</p>}
 
           <div className="flex justify-end pt-4">
-            <Button type="submit" disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema w-full sm:w-auto px-8">
+            <Button type="submit" disabled={isPending} className="w-full sm:w-auto px-8">
               {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Crear e invitar'}
             </Button>
           </div>

@@ -25,8 +25,8 @@ export function CompletarButton({ leccionId, programaId, completadoInicial }: { 
       onClick={toggle}
       disabled={isPending}
       className={completado
-        ? 'bg-marca hover:bg-marca/90 text-crema h-12 px-8 rounded-xl'
-        : 'bg-card border-2 border-marca text-marca hover:bg-marca hover:text-crema h-12 px-8 rounded-xl'}
+        ? 'h-12 px-8'
+        : 'bg-card border-2 border-marca text-marca hover:bg-marca hover:text-crema h-12 px-8'}
     >
       {isPending ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : completado ? <CheckCircle2 className="w-5 h-5 mr-2" /> : <Circle className="w-5 h-5 mr-2" />}
       {completado ? 'Lección completada' : 'Marcar como completada'}

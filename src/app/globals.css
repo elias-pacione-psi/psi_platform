@@ -16,7 +16,12 @@
      del Concepto 1 — acá cambió solo el color. */
   --color-tinta: var(--tinta);
   --color-marca: var(--marca);
+  --color-marca-hondo: var(--marca-hondo);
   --color-crema: var(--crema);
+  /* `texto` es para párrafos largos (un punto más suave que los títulos) y
+     `hero` para las bandas teñidas de portada, encabezados e inicios. */
+  --color-texto: var(--texto);
+  --color-hero: var(--hero);
 
   /* Tonos claros del brief. Son claros a propósito: sirven como SUPERFICIE
      (tarjetas, badges, bloques) con texto oscuro encima — nunca como color de
@@ -37,17 +42,9 @@
 
   --font-sans: var(--font-poppins);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-poppins);
+  --font-heading: var(--font-lora);
   --font-serif: var(--font-lora);
 
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
 
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
@@ -85,8 +82,10 @@
   /* Paleta impresa en el board de la Propuesta 2: #5A6D7D azul medio,
      #7F95A6 azul claro, #D6DEE5 azul pálido, #F7F6F3 hueso, #A8B79F verde,
      #2F3E46 petróleo. */
-  --crema: #f1f0eb;
+  --crema: #f7f6f3;
   --tinta: #2f3e46;
+  --texto: #46555d;
+  --hero: #e7ecf0;
   --sage: #a8b79f;
   --sage-hondo: #7f95a6;
   --gris-calido: #d6dee5;
@@ -95,17 +94,20 @@
      retoques: 4.96:1 sobre el hueso y 5.36:1 con texto blanco encima
      (verificado). El verde y el azul claro se quedan como superficie. */
   --marca: #4e6478;
+  --marca-hondo: #3d5062;
 
   --card: #ffffff;
   --card-foreground: #2f3e46;
   --popover: #ffffff;
   --popover-foreground: #2f3e46;
-  --primary: #2f3e46;
+  /* Un solo color de acción en toda la app: el botón principal es la marca. */
+  --primary: #4e6478;
   --primary-foreground: #f7f6f3;
-  --secondary: #f1f0eb;
+  --secondary: #eceff2;
   --secondary-foreground: #2f3e46;
   --muted: #eceff2;
-  --muted-foreground: #5f6d77;
+  /* Oscurecido desde #5f6d77 para que el texto chico llegue a 4.5:1 sobre `hero`. */
+  --muted-foreground: #5a6872;
   --accent: #e8edf1;
   --accent-foreground: #2f3e46;
   --destructive: #b3372f;
@@ -118,14 +120,6 @@
   --chart-4: #d6dee5;
   --chart-5: #2f3e46;
   --radius: 0.625rem;
-  --sidebar: #f2f4f6;
-  --sidebar-foreground: #2f3e46;
-  --sidebar-primary: #2f3e46;
-  --sidebar-primary-foreground: #f7f6f3;
-  --sidebar-accent: #e8edf1;
-  --sidebar-accent-foreground: #2f3e46;
-  --sidebar-border: #dce3e8;
-  --sidebar-ring: #4e6478;
 }
 
 .dark {
@@ -135,6 +129,8 @@
      profundizado, y el texto, el hueso. */
   --crema: #1e282e;
   --tinta: #f7f6f3;
+  --texto: #d3dbe0;
+  --hero: #253138;
   --gris-calido: #5a6d7d;
   /* Sobre fondo oscuro el azul medio queda demasiado apagado para ser acción,
      así que la marca sube al azul claro del board, un punto más brillante:
@@ -144,12 +140,13 @@
   --sage: #7f95a6;
   --sage-hondo: #a8b79f;
   --marca: #8ba3b5;
+  --marca-hondo: #a2b6c5;
 
   --card: #26323a;
   --card-foreground: #f7f6f3;
   --popover: #26323a;
   --popover-foreground: #f7f6f3;
-  --primary: #f7f6f3;
+  --primary: #8ba3b5;
   --primary-foreground: #1e282e;
   --secondary: #2c3a43;
   --secondary-foreground: #f7f6f3;
@@ -166,14 +163,6 @@
   --chart-3: #a3b0b8;
   --chart-4: #5a6d7d;
   --chart-5: #2c3a43;
-  --sidebar: #182126;
-  --sidebar-foreground: #f7f6f3;
-  --sidebar-primary: #8ba3b5;
-  --sidebar-primary-foreground: #1e282e;
-  --sidebar-accent: #2c3a43;
-  --sidebar-accent-foreground: #f7f6f3;
-  --sidebar-border: rgba(255, 255, 255, 0.11);
-  --sidebar-ring: #8ba3b5;
 }
 
 @layer base {
@@ -185,6 +174,13 @@
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  /* Lora trae números de caja baja; en títulos con fechas u horas quedan desparejos. */
+  h1, h2, h3, h4, h5, h6, .font-heading, .font-serif {
+    font-variant-numeric: lining-nums;
   }
 
   /* Selección de texto con identidad de marca */
@@ -207,6 +203,15 @@
   /* Accesibilidad: foco visible consistente */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -240,6 +245,12 @@
   color: var(--tinta) !important;
   border-color: var(--border) !important;
   background-color: transparent !important;
+}
+
+/* Botones en píldora, como en el resto de la app. Las esquinas internas del grupo las
+   sigue dejando rectas la propia librería (su selector es más específico). */
+.rbc-toolbar .rbc-btn-group > button {
+  border-radius: 9999px;
 }
 
 .rbc-btn-group button:hover,

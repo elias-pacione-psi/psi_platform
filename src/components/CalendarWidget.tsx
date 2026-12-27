@@ -210,7 +210,7 @@ export function CalendarWidget({ eventos, esPsicologo = false }: CalendarWidgetP
           {detalleDialog.selectedEvent?.type === 'sesion' && detalleDialog.selectedEvent?.tipo !== 'presencial' && detalleDialog.selectedEvent?.enlace && (
             <div className="flex w-full mb-2">
               <a href={detalleDialog.selectedEvent.enlace} target="_blank" rel="noopener noreferrer" className="w-full">
-                <Button className="w-full flex items-center justify-center bg-noche hover:bg-noche/90 text-white font-semibold py-2 px-4 transition-colors h-12 text-md shadow-md rounded-xl">
+                <Button className="w-full flex items-center justify-center font-semibold py-2 px-4 h-12 text-md">
                   📹 Entrar a la videollamada
                 </Button>
               </a>
@@ -220,7 +220,7 @@ export function CalendarWidget({ eventos, esPsicologo = false }: CalendarWidgetP
           {detalleDialog.selectedEvent?.type === 'sesion' && (
             <div className="flex w-full mb-4">
               <a href={urlGoogleCalendar(detalleDialog.selectedEvent)} target="_blank" rel="noopener noreferrer" className="w-full">
-                <Button variant="outline" className="w-full flex items-center justify-center border-tinta/20 text-tinta hover:bg-crema font-semibold h-10 rounded-xl">
+                <Button variant="outline" className="w-full flex items-center justify-center border-tinta/20 text-tinta hover:bg-crema font-semibold h-10">
                   <CalendarPlus className="w-4 h-4 mr-2" /> Agregar a Google Calendar
                 </Button>
               </a>

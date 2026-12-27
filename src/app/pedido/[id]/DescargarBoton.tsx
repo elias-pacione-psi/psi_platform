@@ -46,7 +46,7 @@ export function DescargarBoton({ ordenId }: { ordenId: string }) {
       <Button
         onClick={iniciarDescarga}
         disabled={isPending}
-        className="w-full bg-marca hover:bg-marca/90 text-crema font-bold h-14 rounded-xl text-lg shadow-sm"
+        className="w-full font-bold h-14 text-lg"
       >
         {isPending ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <Download className="w-5 h-5 mr-2" />}
         {isPending ? 'Preparando la descarga…' : descargado ? 'Volver a descargar' : 'Descargar mi ebook'}

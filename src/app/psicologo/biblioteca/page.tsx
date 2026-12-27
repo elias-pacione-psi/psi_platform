@@ -63,7 +63,7 @@ export default async function AdminBibliotecaPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div>
-        <h1 className="text-3xl font-heading font-bold text-tinta">Biblioteca</h1>
+        <h1 className="text-3xl font-heading font-semibold text-tinta">Biblioteca</h1>
         <p className="text-muted-foreground mt-2 font-sans">
           Libros: los PDF que subiste a la carpeta{' '}
           <span className="font-mono text-tinta">Biblioteca R2</span> desde Disco Duro. El

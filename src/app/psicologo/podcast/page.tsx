@@ -20,7 +20,7 @@ export default async function PodcastAdminPage() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       <div>
-        <h1 className="text-4xl font-heading font-bold text-tinta">Podcast</h1>
+        <h1 className="text-4xl font-heading font-semibold text-tinta">Podcast</h1>
         <p className="text-muted-foreground mt-2 font-sans">
           Episodios gratuitos que se escuchan en /podcast sin cuenta. El audio se sube primero
           a Disco Duro y acá se elige.

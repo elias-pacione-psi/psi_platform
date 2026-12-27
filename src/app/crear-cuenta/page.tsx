@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { createAdminClient } from '@/utils/supabase/admin'
-import { Card, CardContent } from '@/components/ui/card'
+import { MarcoIngreso, TituloIngreso } from '@/components/MarcoIngreso'
 import { CrearCuentaClient } from './CrearCuentaClient'
 
 export const metadata = { title: 'Creá tu cuenta | Elias Pacione' }
@@ -40,10 +40,9 @@ export default async function CrearCuentaPage({ searchParams }: Props) {
   // ajenos. Mejor decir de dónde sale el enlace correcto.
   if (!emailInicial) {
     return (
-      <div className="min-h-screen bg-crema flex flex-col items-center justify-center p-4">
-        <Card className="w-full max-w-md shadow-lg border-border">
-          <CardContent className="pt-8 pb-8 text-center space-y-3">
-            <h1 className="text-2xl font-heading font-bold text-tinta">Creá tu cuenta desde tu compra</h1>
+      <MarcoIngreso>
+          <div className="space-y-3 text-center">
+            <TituloIngreso titulo="Creá tu cuenta desde tu compra" />
             <p className="text-muted-foreground">
               La cuenta se crea desde la página de confirmación de tu compra — es el enlace
               al que te llevó Mercado Pago cuando terminaste de pagar, y el que te llegó por
@@ -55,9 +54,8 @@ export default async function CrearCuentaPage({ searchParams }: Props) {
               ¿No encontrás el enlace? Escribinos desde{' '}
               <Link href="/#consultas" className="text-marca underline underline-offset-2">Consultas</Link>.
             </p>
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+      </MarcoIngreso>
     )
   }
 

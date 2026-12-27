@@ -99,7 +99,7 @@ export function VentasClient({ filas, totalVentas, ingresosCentavos }: { filas: 
             <Receipt className="w-5 h-5 text-marca" />
           </div>
           <div>
-            <p className="text-2xl font-heading font-bold text-tinta">{totalVentas}</p>
+            <p className="text-2xl font-heading font-semibold text-tinta">{totalVentas}</p>
             <p className="text-sm text-muted-foreground">{totalVentas === 1 ? 'venta pagada' : 'ventas pagadas'}</p>
           </div>
         </div>
@@ -108,7 +108,7 @@ export function VentasClient({ filas, totalVentas, ingresosCentavos }: { filas: 
             <TrendingUp className="w-5 h-5 text-marca" />
           </div>
           <div>
-            <p className="text-2xl font-heading font-bold text-tinta">{formatoARS.format(ingresosCentavos / 100)}</p>
+            <p className="text-2xl font-heading font-semibold text-tinta">{formatoARS.format(ingresosCentavos / 100)}</p>
             <p className="text-sm text-muted-foreground">ingresos acumulados</p>
           </div>
         </div>
@@ -192,7 +192,7 @@ export function VentasClient({ filas, totalVentas, ingresosCentavos }: { filas: 
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isPending}>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={(e) => { e.preventDefault(); handleConfirmar() }} disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema">
+            <AlertDialogAction onClick={(e) => { e.preventDefault(); handleConfirmar() }} disabled={isPending}>
               {isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
               Confirmar pago
             </AlertDialogAction>

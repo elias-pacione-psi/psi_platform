@@ -155,16 +155,16 @@ export function AdminLeccionesClient({ programa, modulos, lecciones }: { program
     <div className="space-y-6">
       <div className="flex items-center gap-4">
         <Link href="/psicologo/programas">
-          <Button variant="outline" size="icon" className="rounded-full"><ArrowLeft className="w-4 h-4" /></Button>
+          <Button variant="outline" size="icon"><ArrowLeft className="w-4 h-4" /></Button>
         </Link>
         <div>
-          <h1 className="text-4xl font-heading font-bold text-tinta">Estructura del programa</h1>
+          <h1 className="text-4xl font-heading font-semibold text-tinta">Estructura del programa</h1>
           <p className="text-muted-foreground mt-2 font-sans">{programa.titulo}</p>
         </div>
       </div>
 
       <div className="flex justify-end">
-        <Button onClick={() => openModalModulo(null)} className="bg-marca hover:bg-marca/90 text-crema shadow-md">
+        <Button onClick={() => openModalModulo(null)}>
           <Plus className="w-4 h-4 mr-2" /> Crear nuevo módulo
         </Button>
       </div>
@@ -187,7 +187,7 @@ export function AdminLeccionesClient({ programa, modulos, lecciones }: { program
                       <button onClick={() => startTransition(async () => { await moverModulo(modulo.id, programa.id, 'down') })} disabled={isPending || mIdx === modulos.length - 1} className="disabled:opacity-30 text-tinta/60 hover:text-marca"><ChevronDown className="w-4 h-4" /></button>
                     </div>
                     <div>
-                      <h2 className="font-heading font-bold text-xl text-tinta">{modulo.titulo}</h2>
+                      <h2 className="font-heading font-semibold text-xl text-tinta">{modulo.titulo}</h2>
                       {modulo.descripcion && <p className="text-sm text-muted-foreground">{modulo.descripcion}</p>}
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export function AdminLeccionesClient({ programa, modulos, lecciones }: { program
             </div>
             {errorMsg && <p className="text-red-600 dark:text-red-400 text-sm">{errorMsg}</p>}
             <div className="flex justify-end pt-4">
-              <Button type="submit" disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema px-8">
+              <Button type="submit" disabled={isPending} className="px-8">
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Guardar módulo"}
               </Button>
             </div>
@@ -391,7 +391,7 @@ export function AdminLeccionesClient({ programa, modulos, lecciones }: { program
 
             {errorMsg && <p className="text-red-600 dark:text-red-400 text-sm">{errorMsg}</p>}
             <div className="flex justify-end pt-4">
-              <Button type="submit" disabled={isPending || uploading} className="bg-marca hover:bg-marca/90 text-crema px-8">
+              <Button type="submit" disabled={isPending || uploading} className="px-8">
                 {isPending || uploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Guardar lección"}
               </Button>
             </div>
@@ -410,7 +410,7 @@ export function AdminLeccionesClient({ programa, modulos, lecciones }: { program
             <QuizBuilder value={preguntas} onChange={setPreguntas} />
             {errorMsg && <p className="text-red-600 dark:text-red-400 text-sm">{errorMsg}</p>}
             <div className="flex justify-end">
-              <Button onClick={handleQuizSubmit} disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema px-8">
+              <Button onClick={handleQuizSubmit} disabled={isPending} className="px-8">
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Guardar preguntas"}
               </Button>
             </div>

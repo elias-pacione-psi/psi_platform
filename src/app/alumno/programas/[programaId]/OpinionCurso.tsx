@@ -174,7 +174,7 @@ export function OpinionCurso({
       </div>
 
       <div className="flex items-center gap-3">
-        <Button onClick={enviar} disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema px-8">
+        <Button onClick={enviar} disabled={isPending} className="px-8">
           {isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
           {opinionInicial ? 'Guardar cambios' : 'Enviar opinión'}
         </Button>

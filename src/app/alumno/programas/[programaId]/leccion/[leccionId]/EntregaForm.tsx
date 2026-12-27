@@ -58,7 +58,7 @@ export function EntregaForm({ leccionId, programaId, entrega }: { leccionId: str
         <label className="text-sm font-bold text-tinta">Comentario (opcional)</label>
         <Textarea value={comentario} onChange={(e) => setComentario(e.target.value)} className="bg-card border-border h-24" placeholder="Aclaraciones sobre tu entrega..." disabled={isPending} />
       </div>
-      <Button onClick={subir} disabled={isPending || uploading} className="bg-marca hover:bg-marca/90 text-crema h-12 px-8 rounded-xl">
+      <Button onClick={subir} disabled={isPending || uploading} className="h-12 px-8">
         {isPending || uploading ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <Upload className="w-5 h-5 mr-2" />}
         {enviada ? 'Actualizar entrega' : 'Entregar trabajo'}
       </Button>

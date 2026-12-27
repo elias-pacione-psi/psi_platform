@@ -58,7 +58,7 @@ export function QuizSolver({ preguntas, leccionId, programaId }: { preguntas: Pr
           <CardContent className="p-6 flex items-center gap-4">
             {resultado.aprobado ? <Trophy className="w-10 h-10 text-marca" /> : <RotateCcw className="w-10 h-10 text-amber-500 dark:text-amber-400" />}
             <div>
-              <p className="text-2xl font-heading font-bold text-tinta">
+              <p className="text-2xl font-heading font-semibold text-tinta">
                 {resultado.puntaje} / {resultado.total} — {Math.round((resultado.puntaje / resultado.total) * 100)}%
               </p>
               <p className="text-sm text-muted-foreground">
@@ -121,12 +121,12 @@ export function QuizSolver({ preguntas, leccionId, programaId }: { preguntas: Pr
       <div className="flex justify-end">
         {resultado ? (
           !resultado.aprobado && (
-            <Button onClick={reintentar} className="bg-marca hover:bg-marca/90 text-crema px-8 h-12 rounded-xl">
+            <Button onClick={reintentar} className="px-8 h-12">
               <RotateCcw className="w-4 h-4 mr-2" /> Reintentar
             </Button>
           )
         ) : (
-          <Button onClick={enviar} disabled={!todasRespondidas || isPending} className="bg-marca hover:bg-marca/90 text-crema px-8 h-12 rounded-xl">
+          <Button onClick={enviar} disabled={!todasRespondidas || isPending} className="px-8 h-12">
             {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null} Enviar respuestas
           </Button>
         )}

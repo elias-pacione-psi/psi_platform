@@ -285,7 +285,7 @@ export function UserActionsCell({ alumno, todosLosProgramas, stateType }: { alum
             {errorMsg && <p className="text-red-600 dark:text-red-400 text-sm">{errorMsg}</p>}
 
             <div className="flex justify-end pt-4">
-              <Button type="submit" disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema w-full sm:w-auto px-8">
+              <Button type="submit" disabled={isPending} className="w-full sm:w-auto px-8">
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Guardar cambios"}
               </Button>
             </div>

@@ -65,7 +65,7 @@ export function EntregasClient({ entregas }: { entregas: any[] }) {
                 <TableCell className="text-right space-x-2">
                   {e.archivo_firmado && (
                     <a href={e.archivo_firmado} target="_blank" rel="noopener noreferrer">
-                      <Button variant="ghost" size="sm" className="text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40"><Download className="w-4 h-4 mr-1" /> Archivo</Button>
+                      <Button variant="ghost" size="sm" className="text-marca"><Download className="w-4 h-4 mr-1" /> Archivo</Button>
                     </a>
                   )}
                   <Button variant="outline" size="sm" onClick={() => openReview(e)} className="text-marca border-marca hover:bg-marca hover:text-crema">
@@ -83,12 +83,12 @@ export function EntregasClient({ entregas }: { entregas: any[] }) {
   return (
     <>
       <Tabs defaultValue="pendientes" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 mb-6 h-12 bg-card border border-border">
-          <TabsTrigger value="pendientes" className="font-sans font-bold text-tinta data-[state=active]:bg-crema relative">
+        <TabsList className="grid w-full grid-cols-2 mb-6 h-12">
+          <TabsTrigger value="pendientes" className="font-sans font-medium relative">
             Pendientes
             {pendientes.length > 0 && <span className="absolute top-1 right-2 bg-marca text-crema text-[10px] w-5 h-5 flex items-center justify-center rounded-full">{pendientes.length}</span>}
           </TabsTrigger>
-          <TabsTrigger value="revisadas" className="font-sans font-bold text-tinta data-[state=active]:bg-crema">Revisadas</TabsTrigger>
+          <TabsTrigger value="revisadas" className="font-sans font-medium">Revisadas</TabsTrigger>
         </TabsList>
         <TabsContent value="pendientes">{renderTabla(pendientes)}</TabsContent>
         <TabsContent value="revisadas">{renderTabla(revisadas)}</TabsContent>
@@ -109,7 +109,7 @@ export function EntregasClient({ entregas }: { entregas: any[] }) {
             )}
             {sel?.archivo_firmado && (
               <a href={sel.archivo_firmado} target="_blank" rel="noopener noreferrer">
-                <Button variant="outline" className="w-full text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-700 hover:bg-blue-50 dark:hover:bg-blue-950/40"><Download className="w-4 h-4 mr-2" /> Descargar archivo entregado</Button>
+                <Button variant="outline" className="w-full text-marca"><Download className="w-4 h-4 mr-2" /> Descargar archivo entregado</Button>
               </a>
             )}
             <div className="space-y-2">
@@ -117,7 +117,7 @@ export function EntregasClient({ entregas }: { entregas: any[] }) {
               <Textarea value={comentario} onChange={(e) => setComentario(e.target.value)} className="bg-card border-border h-32" placeholder="Comentarios sobre el trabajo, aspectos a mejorar, etc." />
             </div>
             <div className="flex justify-end">
-              <Button onClick={handleRevisar} disabled={isPending} className="bg-marca hover:bg-marca/90 text-crema px-8">
+              <Button onClick={handleRevisar} disabled={isPending} className="px-8">
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <><CheckCircle2 className="w-4 h-4 mr-2" /> Guardar y marcar revisada</>}
               </Button>
             </div>

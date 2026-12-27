@@ -16,13 +16,12 @@ export default function AdminError({
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center">
-      <h2 className="text-2xl font-bold font-heading text-tinta mb-4">Ocurrió un error en el panel</h2>
+      <h2 className="text-2xl font-semibold font-heading text-tinta mb-4">Ocurrió un error en el panel</h2>
       <p className="text-muted-foreground mb-8 max-w-md">
         Algo salió mal al procesar esta vista de administrador. Puedes intentar cargar de nuevo.
       </p>
       <Button
         onClick={() => reset()}
-        className="bg-marca hover:bg-marca/90 text-crema"
       >
         Reintentar
       </Button>

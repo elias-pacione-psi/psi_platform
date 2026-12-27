@@ -11,6 +11,8 @@ type Props = {
   variante?: 'marca' | 'sage' | 'grisCalido'
   /** La del hero: se carga enseguida. Las de más abajo esperan a que se las vaya a ver. */
   prioridad?: boolean
+  /** Sin el rótulo de abajo, para cuando el título que la acompaña ya la nombra. */
+  sinPie?: boolean
   className?: string
 }
 
@@ -23,6 +25,7 @@ export async function IlustracionSitio({
   etiqueta,
   variante = 'marca',
   prioridad = false,
+  sinPie = false,
   className,
 }: Props) {
   const ilustracion = await resolverIlustracion(slug)
@@ -66,9 +69,11 @@ export async function IlustracionSitio({
       />
       {/* Sin el rótulo "· ilustración" que llevaba el placeholder: acá la imagen es el
           asset definitivo, así que el pie solo nombra lo que se ve. */}
-      <figcaption className="border-t border-border px-4 py-2.5 font-sans text-sm text-tinta/75">
-        {etiqueta}
-      </figcaption>
+      {!sinPie && (
+        <figcaption className="border-t border-border px-4 py-2.5 font-sans text-sm text-tinta/75">
+          {etiqueta}
+        </figcaption>
+      )}
     </figure>
   )
 }

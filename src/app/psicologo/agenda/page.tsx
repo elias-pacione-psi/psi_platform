@@ -43,7 +43,7 @@ export default async function AdminAgendaPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div>
-        <h1 className="text-3xl font-heading font-bold text-tinta">Agenda de sesiones</h1>
+        <h1 className="text-3xl font-heading font-semibold text-tinta">Agenda de sesiones</h1>
         <p className="text-muted-foreground mt-2 font-sans">
           Agendá sesiones únicas o recurrentes con alumnos, pacientes o una formación
           entera. Cada persona recibe el aviso por email.
