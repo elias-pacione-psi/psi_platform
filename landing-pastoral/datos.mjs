@@ -4,7 +4,7 @@ const datos = {
   // Número de WhatsApp con código de país, sin "+", espacios ni guiones.
   // Celular argentino: 549 + código de área + número (13 dígitos en total).
   // Mientras esté vacío, los botones llevan al formulario de contacto de eliaspacione.com.
-  whatsapp: '',
+  whatsapp: '5491161266005',
 
   // Próximas fechas. Con la lista vacía se muestra el aviso "todavía no hay fechas".
   // Ejemplo: { fecha: 'Sábado 6 de marzo', titulo: 'Escucha activa', tipo: 'Taller', lugar: 'Dignos, Quilmes' }

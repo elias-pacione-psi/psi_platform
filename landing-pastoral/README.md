@@ -15,7 +15,7 @@ El resultado queda en `dist/`. No hay dependencias que instalar para construir.
 
 ## Antes de publicar
 
-- [ ] `whatsapp` en `datos.mjs`. Vacío, los botones llevan al formulario de eliaspacione.com.
+- [x] `whatsapp` en `datos.mjs`. Si se vacía, los botones llevan al formulario de eliaspacione.com.
 - [ ] Elias revisó los servicios, el programa y las preguntas frecuentes.
 - [ ] Las personas que se reconocen en las fotos están de acuerdo.
 
