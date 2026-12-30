@@ -30,5 +30,9 @@ repositorio con *Root directory* `landing-pastoral`, *Build command* `npm run bu
 *Deploy command* `npx wrangler deploy`. Esto le da a esa cuenta de Cloudflare acceso al
 repositorio entero; si no conviene, mover esta carpeta a un repositorio propio.
 
-**Dominio:** en el proyecto, Settings → Domains & Routes → Add → Custom Domain →
-`psicologiapastoral.com.ar`. `www` necesita además una redirección.
+**Dominio:** agregar `psicologiapastoral.com.ar` en el proyecto. Si se subió arrastrando, en la
+pestaña Custom domains; si es un Worker con Git, en Settings → Domains & Routes. `www`
+necesita además una redirección.
+
+**Después de publicar:** revisar que la respuesta traiga las cabeceras de `public/_headers`
+(herramientas del navegador → Red → la página → Encabezados de respuesta).
