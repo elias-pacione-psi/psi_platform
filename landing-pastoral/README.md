@@ -23,16 +23,17 @@ El resultado queda en `dist/`. No hay dependencias que instalar para construir.
 
 **Sin Git (lo más rápido):** comprimir el *contenido* de `dist/` en un zip. En el panel:
 Workers & Pages → Create application → Get started → Drag and drop your files.
-Un proyecto creado así no se puede pasar después a Git.
+Esto crea un Worker con archivos estáticos.
 
 **Con Git (cada cambio en la rama se publica solo):** en Workers Builds, importar el
 repositorio con *Root directory* `landing-pastoral`, *Build command* `npm run build` y
 *Deploy command* `npx wrangler deploy`. Esto le da a esa cuenta de Cloudflare acceso al
 repositorio entero; si no conviene, mover esta carpeta a un repositorio propio.
 
-**Dominio:** agregar `psicologiapastoral.com.ar` en el proyecto. Si se subió arrastrando, en la
-pestaña Custom domains; si es un Worker con Git, en Settings → Domains & Routes. `www`
-necesita además una redirección.
+**Dominio:** la zona tiene que figurar *Active* en Cloudflare (antes hay que cargar sus
+nameservers en nic.ar). Después, en el Worker: Settings → Domains & Routes → Add →
+Custom Domain → `psicologiapastoral.com.ar`, y repetir para `www`. No se puede agregar si
+ese nombre ya tiene un registro CNAME.
 
 **Después de publicar:** revisar que la respuesta traiga las cabeceras de `public/_headers`
 (herramientas del navegador → Red → la página → Encabezados de respuesta).
