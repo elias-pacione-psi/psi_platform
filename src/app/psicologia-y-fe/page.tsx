@@ -213,6 +213,24 @@ export default function PsicologiaYFePage() {
               </Link>
             </div>
           </div>
+
+          {/* Landing aparte para líderes e iglesias: sitio estático en landing-pastoral/. */}
+          <a
+            href="https://psicologiapastoral.com.ar/"
+            className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-border bg-crema p-7 transition-colors hover:border-marca"
+          >
+            <span>
+              <span className="block font-heading font-semibold text-tinta text-lg mb-1 tracking-tight">
+                Psicología Pastoral
+              </span>
+              <span className="block text-sm text-muted-foreground leading-relaxed">
+                Formación, talleres y capacitaciones para líderes, pastores e iglesias.
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-2 font-sans text-sm font-semibold text-marca">
+              Ver la página <ArrowRight className="w-4 h-4" aria-hidden />
+            </span>
+          </a>
         </div>
       </section>
 
